@@ -1,0 +1,3 @@
+# Vercel cannot host this app: TensorFlow + ML deps exceed the 500 MB serverless limit.
+# Deploy on Render, Railway, or a VPS instead (see README).
+*

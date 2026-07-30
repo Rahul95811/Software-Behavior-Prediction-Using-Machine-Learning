@@ -90,6 +90,25 @@ Then open:
 http://127.0.0.1:5000
 ```
 
+## Deployment
+
+**Do not use Vercel.** This app depends on TensorFlow and other ML packages (~2 GB installed). Vercel serverless functions are capped at **500 MB**, so the build will always fail with a bundle-size error.
+
+### Deploy on Render (recommended)
+
+1. Push this repo to GitHub (already done if you followed the earlier setup).
+2. Go to [https://render.com](https://render.com) → **New** → **Web Service**.
+3. Connect `Rahul95811/Software-Behavior-Prediction-Using-Machine-Learning`.
+4. Settings:
+   - **Runtime:** Python 3
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120`
+5. Create the service and wait for the first build (TensorFlow install can take several minutes).
+
+`render.yaml` and `Procfile` in this repo are already configured for Render.
+
+Alternatives that also work: **Railway**, **Fly.io**, or any VPS with Python 3.12.
+
 ## How Prediction Works
 
 1. Select previous activities from the dropdown (names come from `encoder.classes_`, not hardcoding).
