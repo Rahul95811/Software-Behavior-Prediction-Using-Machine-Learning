@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}AI Model Trainer · Software Behavior Prediction{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Additional Feature · LSTM First</p>
+    <h1>AI Model Trainer</h1>
+    <p>
+      Upload any process/event log, preprocess it automatically, and train the project’s primary
+      <strong>LSTM</strong> model. After LSTM finishes, you may optionally compare Simple RNN, GRU, and Bi-LSTM.
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container trainer-layout">
+
+    <!-- Upload -->
+    <div class="glass-card trainer-card">
+      <h3>1. Upload Dataset</h3>
+      <p class="card-hint">Accepts CSV or XLSX event logs. LSTM remains the default / primary model.</p>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="dataset-file" accept=".csv,.xlsx,.xls" hidden />
+        <p><strong>Drop file here</strong> or click to browse</p>
+        <p class="card-hint">CSV / XLSX up to 200 MB</p>
+        <button type="button" class="btn btn-secondary" id="btn-browse">Choose File</button>
+      </div>
+      <div id="upload-error" class="error-card" hidden></div>
+    </div>
+
+    <!-- Overview -->
+    <div class="glass-card trainer-card" id="overview-card" hidden>
+      <h3>2. Dataset Overview</h3>
+      <div class="stats-grid trainer-stats" id="overview-stats"></div>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table class="history-table" id="preview-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Column mapping -->
+    <div class="glass-card trainer-card" id="columns-card" hidden>
+      <h3>3. Column Mapping</h3>
+      <p class="card-hint">Auto-detected where possible. Adjust manually if needed.</p>
+      <div class="mapping-grid">
+        <div class="form-group">
+          <label for="col-case">Case ID *</label>
+          <select id="col-case" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="col-activity">Activity *</label>
+          <select id="col-activity" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="col-time">Timestamp</label>
+          <select id="col-time" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="col-resource">Resource</label>
+          <select id="col-resource" class="select-input"></select>
+        </div>
+        <div class="form-group">
+          <label for="col-lifecycle">Lifecycle</label>
+          <select id="col-lifecycle" class="select-input"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="glass-card trainer-card" id="settings-card" hidden>
+      <h3>4. Training Settings</h3>
+      <div class="settings-grid">
+        <div class="form-group"><label>Epochs</label><input id="set-epochs" class="text-input" type="number" value="8" min="1" max="100" /></div>
+        <div class="form-group"><label>Batch Size</label><input id="set-batch" class="text-input" type="number" value="64" min="8" max="512" /></div>
+        <div class="form-group"><label>Learning Rate</label><input id="set-lr" class="text-input" type="number" value="0.001" step="0.0001" min="0.0001" /></div>
+        <div class="form-group"><label>Dropout</label><input id="set-dropout" class="text-input" type="number" value="0.2" step="0.05" min="0" max="0.8" /></div>
+        <div class="form-group"><label>Embedding Size</label><input id="set-embed" class="text-input" type="number" value="64" min="8" max="256" /></div>
+        <div class="form-group"><label>LSTM Units</label><input id="set-units" class="text-input" type="number" value="64" min="8" max="512" /></div>
+        <div class="form-group"><label>Max Sequence Length (0 = auto)</label><input id="set-maxlen" class="text-input" type="number" value="0" min="0" max="100" /></div>
+        <div class="form-group"><label>Random Seed</label><input id="set-seed" class="text-input" type="number" value="42" /></div>
+      </div>
+      <div class="btn-row" style="margin-top:1.25rem;">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-train-lstm">Train LSTM Model</button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="glass-card trainer-card" id="progress-card" hidden>
+      <h3>5. Training Progress</h3>
+      <p class="card-hint" id="progress-message">Waiting…</p>
+      <div class="progress-track trainer-progress"><div id="train-progress-bar" class="progress-bar" style="width:0%"></div></div>
+      <div class="live-metrics" id="live-metrics">
+        <div><span>Epoch</span><strong id="lm-epoch">—</strong></div>
+        <div><span>Accuracy</span><strong id="lm-acc">—</strong></div>
+        <div><span>Loss</span><strong id="lm-loss">—</strong></div>
+        <div><span>Val Acc</span><strong id="lm-vacc">—</strong></div>
+        <div><span>ETA</span><strong id="lm-eta">—</strong></div>
+      </div>
+      <div class="log-console" id="train-logs"></div>
+    </div>
+
+    <!-- LSTM Result -->
+    <div class="glass-card trainer-card" id="result-card-train" hidden>
+      <h3>6. LSTM Result</h3>
+      <div class="stats-grid trainer-stats" id="lstm-result-stats"></div>
+      <div class="btn-row" style="margin-top:1rem;">
+        <button type="button" class="btn btn-secondary" id="btn-compare" hidden>Compare with Other Models</button>
+        <a class="btn btn-primary" id="link-predict-model" href="{{ url_for('trainer.model_manager_page') }}" hidden>Open Predict for This Model</a>
+        <a class="btn btn-ghost" id="link-manager" href="{{ url_for('trainer.model_manager_page') }}">Open Model Manager</a>
+      </div>
+      <div id="lstm-plots" class="trainer-plots"></div>
+      <pre class="report-pre" id="lstm-report"></pre>
+    </div>
+
+    <!-- Comparison -->
+    <div class="glass-card trainer-card" id="compare-card" hidden>
+      <h3>7. Model Comparison</h3>
+      <p class="card-hint">Same dataset, preprocessing, split, epochs, batch size, and learning rate for a fair comparison.</p>
+      <div class="table-wrap">
+        <table class="history-table compare-table" id="compare-table">
+          <thead>
+            <tr>
+              <th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th>
+              <th>Val Loss</th><th>Train Time</th><th>Params</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="glass-card recommend-card" id="recommend-card" style="margin-top:1rem;">
+        <p class="eyebrow">Automatic Recommendation</p>
+        <h3 id="recommend-model">—</h3>
+        <ul id="recommend-reasons" class="plain-list"></ul>
+      </div>
+      <div class="btn-row" style="margin-top:1rem;">
+        <a class="btn btn-primary" id="btn-keep-lstm" href="#">Predict with LSTM</a>
+        <a class="btn btn-secondary" id="btn-use-recommended" href="#">Predict with Recommended</a>
+      </div>
+      <p class="card-hint">Opens a dedicated prediction page for that model. No activation step required.</p>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='trainer.js') }}"></script>
+{% endblock %}

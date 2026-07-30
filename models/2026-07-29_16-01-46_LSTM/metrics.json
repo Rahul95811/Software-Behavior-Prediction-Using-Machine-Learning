@@ -1,0 +1,16 @@
+{
+  "model_type": "LSTM",
+  "accuracy": 72.73,
+  "precision": 59.11,
+  "recall": 72.73,
+  "f1": 64.33,
+  "val_loss": 0.9093,
+  "train_time": 15.15,
+  "train_time_label": "15s",
+  "prediction_time": 1.6787,
+  "params": 34958,
+  "dataset": "hospital_workflow_1000_rows.csv",
+  "max_length": 10,
+  "n_classes": 14,
+  "n_sequences": 876
+}

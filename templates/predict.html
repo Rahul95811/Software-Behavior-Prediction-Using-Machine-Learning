@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Predict · Software Behavior Prediction{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Interactive Inference</p>
+    <h1>Next Activity Prediction</h1>
+    <p>Build a sequence of previous workflow activities, then let the project LSTM predict what comes next.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="predict-grid">
+      <div class="glass-card predict-card">
+        <h3>Build Activity Sequence</h3>
+        <p class="card-hint">
+          Add one or more previous activities in order (max {{ max_length }}).
+          Longer sequences better match how the LSTM was trained.
+        </p>
+
+        <div class="form-group">
+          <label for="activity-select">Select Activity</label>
+          <select id="activity-select" class="select-input">
+            <option value="" disabled selected>Choose an activity…</option>
+            {% for activity in activities %}
+            <option value="{{ activity }}">{{ activity }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btn-add" class="btn btn-secondary">+ Add to Sequence</button>
+          <button type="button" id="btn-clear-seq" class="btn btn-ghost" disabled>Clear Sequence</button>
+        </div>
+
+        <div class="sequence-panel">
+          <div class="sequence-header">
+            <span>Current Sequence</span>
+            <span id="seq-count" class="badge">0 / {{ max_length }}</span>
+          </div>
+          <ol id="sequence-list" class="sequence-list">
+            <li class="sequence-empty">No activities added yet. Add at least one to predict.</li>
+          </ol>
+        </div>
+
+        <div class="btn-row predict-actions">
+          <button type="button" id="btn-predict" class="btn btn-primary" disabled>
+            <span class="btn-label">Predict</span>
+            <span class="btn-spinner" hidden></span>
+          </button>
+          <button type="button" id="btn-reset" class="btn btn-ghost">Reset</button>
+        </div>
+      </div>
+
+      <div class="glass-card result-card" id="result-card">
+        <h3>Prediction Result</h3>
+        <div id="result-placeholder" class="result-placeholder">
+          <div class="placeholder-icon" aria-hidden="true"></div>
+          <p>Your predicted next activity will appear here.</p>
+        </div>
+        <div id="result-content" class="result-content" hidden>
+          <p class="result-label">Predicted Activity</p>
+          <p id="pred-activity" class="pred-activity"></p>
+          <div class="confidence-block">
+            <div class="confidence-meta">
+              <span>Confidence</span>
+              <span id="pred-confidence">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+            </div>
+          </div>
+          <p id="pred-meta" class="pred-meta"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card history-card">
+      <div class="history-header">
+        <h3>Session Prediction History</h3>
+        <button type="button" id="btn-clear-history" class="btn btn-ghost btn-sm">Clear History</button>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Input Sequence</th>
+              <th>Predicted Activity</th>
+              <th>Confidence</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr class="history-empty">
+              <td colspan="5">No predictions yet in this session.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="application/json" id="app-config">{"maxLength": {{ max_length|tojson }}, "activities": {{ activities|tojson }}}</script>
+{% endblock %}

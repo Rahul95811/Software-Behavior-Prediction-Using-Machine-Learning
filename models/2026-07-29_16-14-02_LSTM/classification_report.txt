@@ -1,0 +1,30 @@
+                                precision    recall  f1-score   support
+
+                    A_ACCEPTED       0.00      0.00      0.00      1023
+                   A_ACTIVATED       0.98      0.50      0.66       449
+                    A_APPROVED       0.58      0.78      0.67       449
+                   A_CANCELLED       0.73      0.15      0.25       561
+                    A_DECLINED       1.00      0.06      0.11      1527
+                   A_FINALIZED       1.00      0.61      0.76      1003
+             A_PARTLYSUBMITTED       1.00      1.00      1.00      2614
+                 A_PREACCEPTED       0.39      0.99      0.56      1474
+                  A_REGISTERED       0.74      0.57      0.64       449
+                   A_SUBMITTED       0.00      0.00      0.00         4
+                    O_ACCEPTED       0.72      0.37      0.49       449
+                   O_CANCELLED       0.99      0.46      0.63       731
+                     O_CREATED       1.00      1.00      1.00      1406
+                    O_DECLINED       1.00      0.47      0.64       160
+                    O_SELECTED       0.71      0.82      0.76      1406
+                        O_SENT       1.00      1.00      1.00      1406
+                   O_SENT_BACK       0.00      0.00      0.00       691
+            W_Afhandelen leads       0.99      0.64      0.78      3313
+           W_Beoordelen fraude       0.73      0.86      0.79       133
+        W_Completeren aanvraag       0.88      1.00      0.93     10970
+W_Nabellen incomplete dossiers       0.91      0.92      0.91      5038
+           W_Nabellen offertes       0.89      1.00      0.94     10403
+          W_Valideren aanvraag       0.79      0.92      0.85      4162
+   W_Wijzigen contractgegevens       0.00      0.00      0.00         2
+
+                      accuracy                           0.85     49823
+                     macro avg       0.71      0.59      0.60     49823
+                  weighted avg       0.85      0.85      0.82     49823

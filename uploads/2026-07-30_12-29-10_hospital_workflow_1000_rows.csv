@@ -1,0 +1,1001 @@
+Patient_ID,Activity,Timestamp,Department,Doctor,Priority
+P0001,Patient Registration,2026-01-09 20:00:00,Neurology,Dr. Patel,Medium
+P0001,Initial Assessment,2026-01-09 21:17:00,General Medicine,Dr. Kumar,Low
+P0001,Doctor Consultation,2026-01-10 00:30:00,Neurology,Dr. Singh,Low
+P0001,Blood Test,2026-01-10 03:21:00,Cardiology,Dr. Sharma,Low
+P0001,Diagnosis,2026-01-10 04:04:00,General Medicine,Dr. Reddy,Low
+P0001,Prescribe Medication,2026-01-10 06:47:00,General Medicine,Dr. Kumar,Critical
+P0001,Follow-up,2026-01-10 08:03:00,Cardiology,Dr. Singh,High
+P0001,Discharge,2026-01-10 11:50:00,Surgery,Dr. Sharma,Medium
+P0002,Patient Registration,2026-04-27 11:00:00,Radiology,Dr. Reddy,Medium
+P0002,Initial Assessment,2026-04-27 14:35:00,Radiology,Dr. Sharma,Low
+P0002,Doctor Consultation,2026-04-27 16:32:00,Emergency,Dr. Patel,High
+P0002,Blood Test,2026-04-27 19:26:00,Radiology,Dr. Mehta,Low
+P0002,X-Ray,2026-04-27 22:52:00,Cardiology,Dr. Singh,Low
+P0002,Diagnosis,2026-04-28 00:48:00,Emergency,Dr. Singh,High
+P0002,Prescribe Medication,2026-04-28 04:40:00,Neurology,Dr. Singh,High
+P0002,Follow-up,2026-04-28 07:27:00,General Medicine,Dr. Kumar,Low
+P0002,Follow-up,2026-04-28 07:58:00,Neurology,Dr. Reddy,High
+P0002,Discharge,2026-04-28 08:38:00,Surgery,Dr. Reddy,Low
+P0003,Patient Registration,2026-06-05 02:00:00,Neurology,Dr. Mehta,High
+P0003,Initial Assessment,2026-06-05 03:01:00,Radiology,Dr. Patel,Medium
+P0003,Doctor Consultation,2026-06-05 06:12:00,Radiology,Dr. Kumar,Low
+P0003,MRI Scan,2026-06-05 09:07:00,Neurology,Dr. Reddy,Medium
+P0003,Diagnosis,2026-06-05 10:08:00,Cardiology,Dr. Rao,High
+P0003,Surgery Scheduled,2026-06-05 13:11:00,Neurology,Dr. Singh,Medium
+P0003,Surgery Completed,2026-06-05 16:26:00,Radiology,Dr. Mehta,Low
+P0003,ICU Monitoring,2026-06-05 17:44:00,Surgery,Dr. Sharma,High
+P0003,Ward Transfer,2026-06-05 19:46:00,Radiology,Dr. Sharma,Medium
+P0003,Follow-up,2026-06-05 22:31:00,Neurology,Dr. Patel,Medium
+P0003,Discharge,2026-06-06 01:38:00,Cardiology,Dr. Rao,Critical
+P0004,Patient Registration,2026-02-17 23:00:00,General Medicine,Dr. Kumar,High
+P0004,Initial Assessment,2026-02-18 02:31:00,Orthopedics,Dr. Rao,Critical
+P0004,Doctor Consultation,2026-02-18 04:23:00,General Medicine,Dr. Reddy,Critical
+P0004,MRI Scan,2026-02-18 05:06:00,Surgery,Dr. Sharma,Low
+P0004,Diagnosis,2026-02-18 06:05:00,Neurology,Dr. Reddy,Critical
+P0004,Surgery Scheduled,2026-02-18 08:57:00,Emergency,Dr. Rao,Critical
+P0004,Surgery Completed,2026-02-18 11:49:00,Cardiology,Dr. Singh,High
+P0004,ICU Monitoring,2026-02-18 14:30:00,Surgery,Dr. Sharma,Low
+P0004,Ward Transfer,2026-02-18 17:44:00,Orthopedics,Dr. Mehta,High
+P0004,Follow-up,2026-02-18 21:20:00,Neurology,Dr. Patel,Low
+P0004,Discharge,2026-02-18 22:55:00,Cardiology,Dr. Reddy,Critical
+P0005,Patient Registration,2026-06-21 04:00:00,Surgery,Dr. Reddy,Low
+P0005,Initial Assessment,2026-06-21 07:00:00,Radiology,Dr. Mehta,Medium
+P0005,Doctor Consultation,2026-06-21 07:59:00,Radiology,Dr. Mehta,Medium
+P0005,MRI Scan,2026-06-21 10:37:00,Surgery,Dr. Singh,Low
+P0005,Diagnosis,2026-06-21 13:30:00,Radiology,Dr. Rao,Low
+P0005,Surgery Scheduled,2026-06-21 14:18:00,Radiology,Dr. Mehta,High
+P0005,Surgery Completed,2026-06-21 15:39:00,Emergency,Dr. Reddy,Low
+P0005,ICU Monitoring,2026-06-21 16:20:00,Neurology,Dr. Rao,Low
+P0005,Ward Transfer,2026-06-21 19:54:00,Orthopedics,Dr. Mehta,Medium
+P0005,Follow-up,2026-06-21 20:46:00,Neurology,Dr. Rao,Medium
+P0005,Discharge,2026-06-21 22:13:00,Orthopedics,Dr. Mehta,Critical
+P0006,Patient Registration,2026-03-10 23:00:00,Neurology,Dr. Patel,Critical
+P0006,Initial Assessment,2026-03-11 02:11:00,Neurology,Dr. Patel,Critical
+P0006,Doctor Consultation,2026-03-11 04:43:00,Cardiology,Dr. Sharma,Medium
+P0006,Diagnosis,2026-03-11 06:00:00,Emergency,Dr. Patel,Low
+P0006,Prescribe Medication,2026-03-11 08:50:00,Orthopedics,Dr. Reddy,Medium
+P0006,Discharge,2026-03-11 09:11:00,Emergency,Dr. Kumar,Low
+P0007,Patient Registration,2026-01-12 01:00:00,Surgery,Dr. Patel,Low
+P0007,Initial Assessment,2026-01-12 03:31:00,General Medicine,Dr. Patel,Critical
+P0007,Doctor Consultation,2026-01-12 04:45:00,Orthopedics,Dr. Reddy,Critical
+P0007,Blood Test,2026-01-12 06:07:00,Surgery,Dr. Rao,Critical
+P0007,Diagnosis,2026-01-12 07:15:00,Emergency,Dr. Sharma,Critical
+P0007,Prescribe Medication,2026-01-12 09:05:00,Cardiology,Dr. Rao,Critical
+P0007,Follow-up,2026-01-12 12:31:00,Emergency,Dr. Kumar,Low
+P0007,Discharge,2026-01-12 13:06:00,Cardiology,Dr. Kumar,High
+P0008,Patient Registration,2026-03-27 04:00:00,General Medicine,Dr. Reddy,Critical
+P0008,Initial Assessment,2026-03-27 04:55:00,Cardiology,Dr. Reddy,High
+P0008,Doctor Consultation,2026-03-27 07:13:00,General Medicine,Dr. Mehta,Low
+P0008,Blood Test,2026-03-27 09:26:00,Surgery,Dr. Mehta,Low
+P0008,Diagnosis,2026-03-27 09:58:00,Neurology,Dr. Singh,Low
+P0008,Prescribe Medication,2026-03-27 10:41:00,Surgery,Dr. Mehta,Medium
+P0008,Follow-up,2026-03-27 11:43:00,Cardiology,Dr. Rao,Critical
+P0008,Discharge,2026-03-27 12:57:00,Surgery,Dr. Rao,Low
+P0009,Patient Registration,2026-01-02 01:00:00,Cardiology,Dr. Patel,Critical
+P0009,Initial Assessment,2026-01-02 02:33:00,Cardiology,Dr. Kumar,Critical
+P0009,Doctor Consultation,2026-01-02 03:32:00,General Medicine,Dr. Patel,Medium
+P0009,Blood Test,2026-01-02 04:06:00,Orthopedics,Dr. Kumar,Low
+P0009,X-Ray,2026-01-02 07:37:00,Radiology,Dr. Sharma,Low
+P0009,Diagnosis,2026-01-02 10:26:00,Cardiology,Dr. Singh,Medium
+P0009,Prescribe Medication,2026-01-02 11:00:00,Orthopedics,Dr. Sharma,Medium
+P0009,Follow-up,2026-01-02 11:37:00,Orthopedics,Dr. Sharma,Medium
+P0009,Follow-up,2026-01-02 13:40:00,Emergency,Dr. Singh,Medium
+P0009,Discharge,2026-01-02 16:28:00,Orthopedics,Dr. Sharma,Low
+P0010,Patient Registration,2026-06-28 18:00:00,Radiology,Dr. Patel,Medium
+P0010,Initial Assessment,2026-06-28 21:11:00,Neurology,Dr. Patel,Medium
+P0010,Doctor Consultation,2026-06-28 22:38:00,Cardiology,Dr. Reddy,High
+P0010,Diagnosis,2026-06-29 00:55:00,Radiology,Dr. Mehta,Low
+P0010,Prescribe Medication,2026-06-29 01:17:00,Cardiology,Dr. Singh,Low
+P0010,Discharge,2026-06-29 01:55:00,Orthopedics,Dr. Reddy,High
+P0011,Patient Registration,2026-01-24 19:00:00,General Medicine,Dr. Patel,High
+P0011,Initial Assessment,2026-01-24 20:00:00,Cardiology,Dr. Mehta,High
+P0011,Doctor Consultation,2026-01-24 22:56:00,Surgery,Dr. Kumar,Low
+P0011,MRI Scan,2026-01-25 02:06:00,Surgery,Dr. Singh,High
+P0011,Diagnosis,2026-01-25 05:15:00,Emergency,Dr. Reddy,High
+P0011,Surgery Scheduled,2026-01-25 06:04:00,Emergency,Dr. Kumar,Medium
+P0011,Surgery Completed,2026-01-25 07:33:00,Radiology,Dr. Singh,Medium
+P0011,ICU Monitoring,2026-01-25 10:56:00,Radiology,Dr. Reddy,High
+P0011,Ward Transfer,2026-01-25 13:25:00,Cardiology,Dr. Patel,Low
+P0011,Follow-up,2026-01-25 14:08:00,Neurology,Dr. Rao,High
+P0011,Discharge,2026-01-25 14:39:00,Emergency,Dr. Patel,Medium
+P0012,Patient Registration,2026-02-25 11:00:00,Neurology,Dr. Rao,Critical
+P0012,Initial Assessment,2026-02-25 13:43:00,Emergency,Dr. Sharma,Low
+P0012,Doctor Consultation,2026-02-25 16:59:00,General Medicine,Dr. Singh,Low
+P0012,MRI Scan,2026-02-25 20:52:00,Radiology,Dr. Singh,Medium
+P0012,Diagnosis,2026-02-25 23:02:00,General Medicine,Dr. Sharma,High
+P0012,Surgery Scheduled,2026-02-26 00:55:00,Surgery,Dr. Mehta,Low
+P0012,Surgery Completed,2026-02-26 02:46:00,General Medicine,Dr. Kumar,Medium
+P0012,ICU Monitoring,2026-02-26 05:56:00,Emergency,Dr. Patel,Critical
+P0012,Ward Transfer,2026-02-26 08:54:00,Neurology,Dr. Reddy,Medium
+P0012,Follow-up,2026-02-26 09:55:00,Surgery,Dr. Mehta,Medium
+P0012,Discharge,2026-02-26 12:00:00,Emergency,Dr. Reddy,High
+P0013,Patient Registration,2026-03-27 00:00:00,Radiology,Dr. Reddy,Low
+P0013,Initial Assessment,2026-03-27 01:57:00,Surgery,Dr. Sharma,Critical
+P0013,Doctor Consultation,2026-03-27 03:13:00,General Medicine,Dr. Mehta,Critical
+P0013,Blood Test,2026-03-27 05:02:00,Radiology,Dr. Mehta,Medium
+P0013,X-Ray,2026-03-27 06:19:00,Emergency,Dr. Kumar,Medium
+P0013,Diagnosis,2026-03-27 08:21:00,Radiology,Dr. Patel,Low
+P0013,Prescribe Medication,2026-03-27 11:58:00,Radiology,Dr. Patel,Critical
+P0013,Follow-up,2026-03-27 15:11:00,Surgery,Dr. Singh,High
+P0013,Follow-up,2026-03-27 15:38:00,Emergency,Dr. Patel,Medium
+P0013,Discharge,2026-03-27 18:26:00,Radiology,Dr. Sharma,Low
+P0014,Patient Registration,2026-04-29 07:00:00,Neurology,Dr. Mehta,High
+P0014,Initial Assessment,2026-04-29 09:11:00,Orthopedics,Dr. Singh,Low
+P0014,Doctor Consultation,2026-04-29 11:09:00,Orthopedics,Dr. Reddy,High
+P0014,Blood Test,2026-04-29 11:40:00,Neurology,Dr. Rao,Low
+P0014,X-Ray,2026-04-29 14:13:00,Surgery,Dr. Singh,Medium
+P0014,Diagnosis,2026-04-29 16:06:00,Cardiology,Dr. Sharma,High
+P0014,Prescribe Medication,2026-04-29 19:05:00,Radiology,Dr. Kumar,Low
+P0014,Follow-up,2026-04-29 22:29:00,Radiology,Dr. Singh,High
+P0014,Follow-up,2026-04-30 01:39:00,Cardiology,Dr. Patel,Critical
+P0014,Discharge,2026-04-30 04:57:00,Radiology,Dr. Singh,Medium
+P0015,Patient Registration,2026-05-10 17:00:00,Neurology,Dr. Kumar,Medium
+P0015,Initial Assessment,2026-05-10 19:57:00,Orthopedics,Dr. Patel,Critical
+P0015,Doctor Consultation,2026-05-10 22:37:00,Surgery,Dr. Sharma,High
+P0015,Blood Test,2026-05-11 00:10:00,General Medicine,Dr. Rao,High
+P0015,X-Ray,2026-05-11 02:29:00,Cardiology,Dr. Rao,Medium
+P0015,Diagnosis,2026-05-11 04:59:00,Cardiology,Dr. Mehta,Medium
+P0015,Prescribe Medication,2026-05-11 08:07:00,Emergency,Dr. Patel,High
+P0015,Follow-up,2026-05-11 08:50:00,Surgery,Dr. Mehta,Medium
+P0015,Follow-up,2026-05-11 12:02:00,Radiology,Dr. Reddy,Medium
+P0015,Discharge,2026-05-11 12:59:00,Emergency,Dr. Sharma,Medium
+P0016,Patient Registration,2026-01-26 04:00:00,Cardiology,Dr. Rao,Medium
+P0016,Initial Assessment,2026-01-26 07:23:00,Neurology,Dr. Rao,Critical
+P0016,Doctor Consultation,2026-01-26 09:25:00,General Medicine,Dr. Reddy,Low
+P0016,Diagnosis,2026-01-26 12:57:00,Surgery,Dr. Mehta,Low
+P0016,Prescribe Medication,2026-01-26 16:36:00,Cardiology,Dr. Reddy,Medium
+P0016,Discharge,2026-01-26 20:21:00,Neurology,Dr. Singh,Critical
+P0017,Patient Registration,2026-03-27 09:00:00,Surgery,Dr. Sharma,Critical
+P0017,Initial Assessment,2026-03-27 09:54:00,Surgery,Dr. Rao,High
+P0017,Doctor Consultation,2026-03-27 13:27:00,Cardiology,Dr. Singh,Critical
+P0017,Diagnosis,2026-03-27 17:19:00,Orthopedics,Dr. Rao,Medium
+P0017,Prescribe Medication,2026-03-27 20:49:00,Surgery,Dr. Rao,Critical
+P0017,Discharge,2026-03-27 22:15:00,Surgery,Dr. Reddy,High
+P0018,Patient Registration,2026-06-15 17:00:00,Neurology,Dr. Reddy,High
+P0018,Initial Assessment,2026-06-15 19:12:00,Emergency,Dr. Kumar,High
+P0018,Doctor Consultation,2026-06-15 20:32:00,Radiology,Dr. Patel,High
+P0018,Diagnosis,2026-06-15 23:10:00,Emergency,Dr. Reddy,Medium
+P0018,Prescribe Medication,2026-06-16 00:29:00,Cardiology,Dr. Kumar,Medium
+P0018,Discharge,2026-06-16 03:49:00,General Medicine,Dr. Sharma,Critical
+P0019,Patient Registration,2026-06-09 08:00:00,Cardiology,Dr. Sharma,Medium
+P0019,Initial Assessment,2026-06-09 11:53:00,Cardiology,Dr. Rao,Low
+P0019,Doctor Consultation,2026-06-09 15:52:00,Surgery,Dr. Singh,Critical
+P0019,MRI Scan,2026-06-09 18:14:00,Emergency,Dr. Patel,High
+P0019,Diagnosis,2026-06-09 21:46:00,Cardiology,Dr. Mehta,Critical
+P0019,Surgery Scheduled,2026-06-10 00:23:00,Neurology,Dr. Kumar,Medium
+P0019,Surgery Completed,2026-06-10 02:47:00,General Medicine,Dr. Patel,Critical
+P0019,ICU Monitoring,2026-06-10 05:11:00,Emergency,Dr. Rao,High
+P0019,Ward Transfer,2026-06-10 08:22:00,Neurology,Dr. Mehta,Critical
+P0019,Follow-up,2026-06-10 11:47:00,General Medicine,Dr. Mehta,Critical
+P0019,Discharge,2026-06-10 12:39:00,Orthopedics,Dr. Singh,Low
+P0020,Patient Registration,2026-01-10 14:00:00,Emergency,Dr. Kumar,Critical
+P0020,Initial Assessment,2026-01-10 14:54:00,Surgery,Dr. Rao,Medium
+P0020,Doctor Consultation,2026-01-10 15:26:00,Radiology,Dr. Rao,High
+P0020,Diagnosis,2026-01-10 16:40:00,Cardiology,Dr. Patel,High
+P0020,Prescribe Medication,2026-01-10 20:14:00,Cardiology,Dr. Patel,Critical
+P0020,Discharge,2026-01-10 21:38:00,Surgery,Dr. Sharma,Critical
+P0021,Patient Registration,2026-01-19 02:00:00,Radiology,Dr. Reddy,Low
+P0021,Initial Assessment,2026-01-19 05:39:00,Neurology,Dr. Sharma,Low
+P0021,Doctor Consultation,2026-01-19 07:02:00,General Medicine,Dr. Mehta,Low
+P0021,Diagnosis,2026-01-19 10:01:00,General Medicine,Dr. Reddy,Medium
+P0021,Prescribe Medication,2026-01-19 12:22:00,Neurology,Dr. Sharma,Medium
+P0021,Discharge,2026-01-19 14:41:00,Neurology,Dr. Patel,High
+P0022,Patient Registration,2026-02-09 10:00:00,Surgery,Dr. Mehta,Medium
+P0022,Initial Assessment,2026-02-09 11:39:00,Emergency,Dr. Singh,Low
+P0022,Doctor Consultation,2026-02-09 13:18:00,Orthopedics,Dr. Kumar,Critical
+P0022,Diagnosis,2026-02-09 15:19:00,Neurology,Dr. Reddy,Low
+P0022,Prescribe Medication,2026-02-09 18:10:00,Neurology,Dr. Mehta,Medium
+P0022,Discharge,2026-02-09 18:56:00,Neurology,Dr. Mehta,High
+P0023,Patient Registration,2026-02-11 15:00:00,Surgery,Dr. Singh,Low
+P0023,Initial Assessment,2026-02-11 16:48:00,Orthopedics,Dr. Rao,High
+P0023,Doctor Consultation,2026-02-11 17:25:00,Orthopedics,Dr. Kumar,High
+P0023,Diagnosis,2026-02-11 17:48:00,Surgery,Dr. Rao,Critical
+P0023,Prescribe Medication,2026-02-11 18:35:00,Cardiology,Dr. Patel,Critical
+P0023,Discharge,2026-02-11 21:56:00,General Medicine,Dr. Rao,Medium
+P0024,Patient Registration,2026-04-03 12:00:00,Orthopedics,Dr. Mehta,Critical
+P0024,Initial Assessment,2026-04-03 14:19:00,Cardiology,Dr. Mehta,High
+P0024,Doctor Consultation,2026-04-03 16:01:00,Surgery,Dr. Reddy,Low
+P0024,Diagnosis,2026-04-03 17:32:00,Cardiology,Dr. Reddy,Critical
+P0024,Prescribe Medication,2026-04-03 20:17:00,Orthopedics,Dr. Kumar,Critical
+P0024,Discharge,2026-04-03 22:03:00,Emergency,Dr. Rao,High
+P0025,Patient Registration,2026-03-14 17:00:00,Radiology,Dr. Mehta,High
+P0025,Initial Assessment,2026-03-14 18:47:00,Radiology,Dr. Singh,High
+P0025,Doctor Consultation,2026-03-14 21:29:00,Emergency,Dr. Singh,Medium
+P0025,Blood Test,2026-03-14 22:10:00,General Medicine,Dr. Kumar,Critical
+P0025,X-Ray,2026-03-15 00:35:00,Orthopedics,Dr. Mehta,Medium
+P0025,Diagnosis,2026-03-15 03:51:00,Cardiology,Dr. Kumar,Critical
+P0025,Prescribe Medication,2026-03-15 06:05:00,Surgery,Dr. Sharma,Low
+P0025,Follow-up,2026-03-15 07:40:00,General Medicine,Dr. Rao,Medium
+P0025,Follow-up,2026-03-15 09:18:00,Neurology,Dr. Singh,High
+P0025,Discharge,2026-03-15 11:39:00,Orthopedics,Dr. Singh,High
+P0026,Patient Registration,2026-04-24 05:00:00,Radiology,Dr. Kumar,Critical
+P0026,Initial Assessment,2026-04-24 06:29:00,Radiology,Dr. Patel,Medium
+P0026,Doctor Consultation,2026-04-24 07:19:00,Neurology,Dr. Reddy,High
+P0026,Diagnosis,2026-04-24 08:09:00,Neurology,Dr. Singh,Medium
+P0026,Prescribe Medication,2026-04-24 09:18:00,General Medicine,Dr. Kumar,Critical
+P0026,Discharge,2026-04-24 10:48:00,Neurology,Dr. Singh,High
+P0027,Patient Registration,2026-04-12 10:00:00,General Medicine,Dr. Patel,Medium
+P0027,Initial Assessment,2026-04-12 11:37:00,Emergency,Dr. Kumar,Medium
+P0027,Doctor Consultation,2026-04-12 13:07:00,Emergency,Dr. Sharma,High
+P0027,X-Ray,2026-04-12 16:25:00,General Medicine,Dr. Kumar,Critical
+P0027,Diagnosis,2026-04-12 17:11:00,Surgery,Dr. Sharma,High
+P0027,Prescribe Medication,2026-04-12 19:31:00,Cardiology,Dr. Rao,High
+P0027,Discharge,2026-04-12 20:38:00,Emergency,Dr. Patel,Critical
+P0028,Patient Registration,2026-05-18 02:00:00,Cardiology,Dr. Sharma,Low
+P0028,Initial Assessment,2026-05-18 02:58:00,General Medicine,Dr. Mehta,High
+P0028,Doctor Consultation,2026-05-18 03:39:00,General Medicine,Dr. Sharma,Critical
+P0028,Blood Test,2026-05-18 06:34:00,Orthopedics,Dr. Mehta,Medium
+P0028,Diagnosis,2026-05-18 10:12:00,Orthopedics,Dr. Rao,Critical
+P0028,Prescribe Medication,2026-05-18 12:25:00,Radiology,Dr. Mehta,Critical
+P0028,Follow-up,2026-05-18 14:03:00,Orthopedics,Dr. Singh,Low
+P0028,Discharge,2026-05-18 16:59:00,Neurology,Dr. Sharma,Medium
+P0029,Patient Registration,2026-04-01 15:00:00,Neurology,Dr. Sharma,Medium
+P0029,Initial Assessment,2026-04-01 16:21:00,General Medicine,Dr. Singh,Low
+P0029,Doctor Consultation,2026-04-01 17:21:00,Emergency,Dr. Rao,Critical
+P0029,X-Ray,2026-04-01 20:37:00,Orthopedics,Dr. Rao,High
+P0029,Diagnosis,2026-04-01 21:05:00,General Medicine,Dr. Patel,High
+P0029,Prescribe Medication,2026-04-02 00:24:00,Surgery,Dr. Rao,Low
+P0029,Discharge,2026-04-02 03:39:00,General Medicine,Dr. Patel,Medium
+P0030,Patient Registration,2026-03-19 01:00:00,Neurology,Dr. Reddy,High
+P0030,Initial Assessment,2026-03-19 04:51:00,General Medicine,Dr. Sharma,Low
+P0030,Doctor Consultation,2026-03-19 05:53:00,Surgery,Dr. Patel,High
+P0030,Blood Test,2026-03-19 08:05:00,Emergency,Dr. Rao,High
+P0030,Diagnosis,2026-03-19 11:24:00,Cardiology,Dr. Patel,Critical
+P0030,Prescribe Medication,2026-03-19 13:36:00,Emergency,Dr. Singh,Low
+P0030,Follow-up,2026-03-19 15:46:00,Neurology,Dr. Patel,High
+P0030,Discharge,2026-03-19 16:12:00,Emergency,Dr. Reddy,Low
+P0031,Patient Registration,2026-01-15 01:00:00,Surgery,Dr. Mehta,Medium
+P0031,Initial Assessment,2026-01-15 03:20:00,Orthopedics,Dr. Kumar,Critical
+P0031,Doctor Consultation,2026-01-15 04:51:00,General Medicine,Dr. Singh,Critical
+P0031,MRI Scan,2026-01-15 07:53:00,Surgery,Dr. Rao,Low
+P0031,Diagnosis,2026-01-15 10:13:00,Radiology,Dr. Rao,High
+P0031,Surgery Scheduled,2026-01-15 11:55:00,Neurology,Dr. Sharma,Medium
+P0031,Surgery Completed,2026-01-15 13:39:00,Cardiology,Dr. Kumar,Critical
+P0031,ICU Monitoring,2026-01-15 15:12:00,Neurology,Dr. Rao,Low
+P0031,Ward Transfer,2026-01-15 17:28:00,Emergency,Dr. Patel,High
+P0031,Follow-up,2026-01-15 19:10:00,Emergency,Dr. Mehta,Critical
+P0031,Discharge,2026-01-15 21:41:00,Surgery,Dr. Sharma,Critical
+P0032,Patient Registration,2026-03-06 08:00:00,Orthopedics,Dr. Patel,Critical
+P0032,Initial Assessment,2026-03-06 11:00:00,Cardiology,Dr. Mehta,Low
+P0032,Doctor Consultation,2026-03-06 12:12:00,Radiology,Dr. Singh,Medium
+P0032,Blood Test,2026-03-06 13:45:00,Cardiology,Dr. Kumar,Critical
+P0032,Diagnosis,2026-03-06 14:36:00,Emergency,Dr. Kumar,Medium
+P0032,Prescribe Medication,2026-03-06 17:57:00,General Medicine,Dr. Patel,Low
+P0032,Follow-up,2026-03-06 20:38:00,Cardiology,Dr. Sharma,Medium
+P0032,Discharge,2026-03-07 00:33:00,Emergency,Dr. Rao,Low
+P0033,Patient Registration,2026-06-20 10:00:00,Neurology,Dr. Patel,High
+P0033,Initial Assessment,2026-06-20 12:06:00,Surgery,Dr. Rao,Critical
+P0033,Doctor Consultation,2026-06-20 13:28:00,Cardiology,Dr. Singh,Medium
+P0033,X-Ray,2026-06-20 15:26:00,General Medicine,Dr. Singh,Medium
+P0033,Diagnosis,2026-06-20 16:03:00,Radiology,Dr. Mehta,Critical
+P0033,Prescribe Medication,2026-06-20 17:50:00,Surgery,Dr. Singh,High
+P0033,Discharge,2026-06-20 21:40:00,Emergency,Dr. Patel,High
+P0034,Patient Registration,2026-06-17 11:00:00,Surgery,Dr. Reddy,Critical
+P0034,Initial Assessment,2026-06-17 13:37:00,Cardiology,Dr. Patel,High
+P0034,Doctor Consultation,2026-06-17 16:18:00,Surgery,Dr. Singh,Critical
+P0034,Diagnosis,2026-06-17 18:34:00,Radiology,Dr. Mehta,Medium
+P0034,Prescribe Medication,2026-06-17 21:52:00,General Medicine,Dr. Singh,Critical
+P0034,Discharge,2026-06-17 23:11:00,Surgery,Dr. Mehta,Critical
+P0035,Patient Registration,2026-06-11 18:00:00,Neurology,Dr. Mehta,Critical
+P0035,Initial Assessment,2026-06-11 19:58:00,Neurology,Dr. Mehta,Medium
+P0035,Doctor Consultation,2026-06-11 22:24:00,Emergency,Dr. Reddy,High
+P0035,MRI Scan,2026-06-11 23:09:00,Surgery,Dr. Mehta,Critical
+P0035,Diagnosis,2026-06-11 23:54:00,Orthopedics,Dr. Rao,Low
+P0035,Surgery Scheduled,2026-06-12 03:18:00,General Medicine,Dr. Rao,Medium
+P0035,Surgery Completed,2026-06-12 03:57:00,Cardiology,Dr. Mehta,High
+P0035,ICU Monitoring,2026-06-12 05:43:00,Orthopedics,Dr. Kumar,Critical
+P0035,Ward Transfer,2026-06-12 08:49:00,Emergency,Dr. Mehta,High
+P0035,Follow-up,2026-06-12 12:47:00,Neurology,Dr. Mehta,Critical
+P0035,Discharge,2026-06-12 14:28:00,Neurology,Dr. Kumar,Critical
+P0036,Patient Registration,2026-01-24 16:00:00,General Medicine,Dr. Kumar,High
+P0036,Initial Assessment,2026-01-24 17:18:00,Neurology,Dr. Sharma,Critical
+P0036,Doctor Consultation,2026-01-24 18:03:00,Surgery,Dr. Kumar,Low
+P0036,Blood Test,2026-01-24 20:16:00,General Medicine,Dr. Kumar,High
+P0036,Diagnosis,2026-01-24 20:43:00,Emergency,Dr. Patel,Low
+P0036,Prescribe Medication,2026-01-24 22:18:00,Radiology,Dr. Patel,Critical
+P0036,Follow-up,2026-01-24 23:15:00,General Medicine,Dr. Singh,Critical
+P0036,Discharge,2026-01-25 01:59:00,Neurology,Dr. Mehta,Medium
+P0037,Patient Registration,2026-01-28 06:00:00,Orthopedics,Dr. Mehta,Critical
+P0037,Initial Assessment,2026-01-28 08:58:00,Neurology,Dr. Reddy,Critical
+P0037,Doctor Consultation,2026-01-28 11:47:00,General Medicine,Dr. Reddy,Critical
+P0037,X-Ray,2026-01-28 14:50:00,Radiology,Dr. Rao,High
+P0037,Diagnosis,2026-01-28 18:00:00,Emergency,Dr. Mehta,Critical
+P0037,Prescribe Medication,2026-01-28 19:33:00,Neurology,Dr. Singh,Medium
+P0037,Discharge,2026-01-28 20:11:00,Cardiology,Dr. Patel,High
+P0038,Patient Registration,2026-03-27 16:00:00,Cardiology,Dr. Mehta,High
+P0038,Initial Assessment,2026-03-27 17:10:00,Cardiology,Dr. Mehta,Critical
+P0038,Doctor Consultation,2026-03-27 17:57:00,General Medicine,Dr. Rao,High
+P0038,Blood Test,2026-03-27 20:44:00,Radiology,Dr. Kumar,High
+P0038,X-Ray,2026-03-27 21:09:00,Surgery,Dr. Kumar,Critical
+P0038,Diagnosis,2026-03-27 22:39:00,Emergency,Dr. Singh,Low
+P0038,Prescribe Medication,2026-03-28 01:34:00,Neurology,Dr. Rao,High
+P0038,Follow-up,2026-03-28 05:12:00,Surgery,Dr. Reddy,High
+P0038,Follow-up,2026-03-28 06:28:00,Neurology,Dr. Reddy,High
+P0038,Discharge,2026-03-28 09:41:00,Surgery,Dr. Kumar,Medium
+P0039,Patient Registration,2026-01-14 18:00:00,Radiology,Dr. Mehta,Critical
+P0039,Initial Assessment,2026-01-14 18:28:00,Orthopedics,Dr. Patel,Medium
+P0039,Doctor Consultation,2026-01-14 19:11:00,Radiology,Dr. Patel,Critical
+P0039,Blood Test,2026-01-14 20:15:00,General Medicine,Dr. Reddy,High
+P0039,Diagnosis,2026-01-14 22:50:00,Orthopedics,Dr. Patel,Medium
+P0039,Prescribe Medication,2026-01-15 00:15:00,Surgery,Dr. Rao,High
+P0039,Follow-up,2026-01-15 03:46:00,Surgery,Dr. Patel,Low
+P0039,Discharge,2026-01-15 06:05:00,Emergency,Dr. Reddy,Medium
+P0040,Patient Registration,2026-05-06 04:00:00,Emergency,Dr. Mehta,Critical
+P0040,Initial Assessment,2026-05-06 04:23:00,Radiology,Dr. Singh,Low
+P0040,Doctor Consultation,2026-05-06 06:39:00,Radiology,Dr. Kumar,High
+P0040,Blood Test,2026-05-06 09:28:00,Cardiology,Dr. Mehta,High
+P0040,X-Ray,2026-05-06 10:15:00,Neurology,Dr. Reddy,Critical
+P0040,Diagnosis,2026-05-06 10:41:00,Orthopedics,Dr. Singh,High
+P0040,Prescribe Medication,2026-05-06 13:37:00,General Medicine,Dr. Kumar,Low
+P0040,Follow-up,2026-05-06 16:39:00,Surgery,Dr. Rao,High
+P0040,Follow-up,2026-05-06 19:45:00,Cardiology,Dr. Sharma,Medium
+P0040,Discharge,2026-05-06 20:16:00,Emergency,Dr. Patel,Critical
+P0041,Patient Registration,2026-03-22 11:00:00,Orthopedics,Dr. Reddy,Critical
+P0041,Initial Assessment,2026-03-22 13:16:00,Radiology,Dr. Kumar,Critical
+P0041,Doctor Consultation,2026-03-22 16:06:00,Neurology,Dr. Kumar,Medium
+P0041,Blood Test,2026-03-22 18:12:00,Neurology,Dr. Sharma,Critical
+P0041,Diagnosis,2026-03-22 21:09:00,Cardiology,Dr. Patel,Low
+P0041,Prescribe Medication,2026-03-23 00:25:00,Radiology,Dr. Reddy,Critical
+P0041,Follow-up,2026-03-23 02:38:00,General Medicine,Dr. Mehta,High
+P0041,Discharge,2026-03-23 03:23:00,Neurology,Dr. Patel,High
+P0042,Patient Registration,2026-04-05 12:00:00,General Medicine,Dr. Sharma,Critical
+P0042,Initial Assessment,2026-04-05 12:43:00,Neurology,Dr. Reddy,Low
+P0042,Doctor Consultation,2026-04-05 13:15:00,Surgery,Dr. Patel,Medium
+P0042,Blood Test,2026-04-05 14:07:00,Surgery,Dr. Singh,Medium
+P0042,X-Ray,2026-04-05 14:44:00,Surgery,Dr. Mehta,Medium
+P0042,Diagnosis,2026-04-05 17:34:00,General Medicine,Dr. Mehta,Medium
+P0042,Prescribe Medication,2026-04-05 19:18:00,Surgery,Dr. Reddy,Low
+P0042,Follow-up,2026-04-05 20:48:00,Surgery,Dr. Reddy,Medium
+P0042,Follow-up,2026-04-05 23:26:00,Radiology,Dr. Mehta,Medium
+P0042,Discharge,2026-04-06 00:14:00,Neurology,Dr. Mehta,Low
+P0043,Patient Registration,2026-05-03 14:00:00,Surgery,Dr. Mehta,Medium
+P0043,Initial Assessment,2026-05-03 16:50:00,Radiology,Dr. Sharma,Medium
+P0043,Doctor Consultation,2026-05-03 18:17:00,Emergency,Dr. Reddy,Critical
+P0043,Blood Test,2026-05-03 20:51:00,Emergency,Dr. Kumar,Low
+P0043,Diagnosis,2026-05-03 23:12:00,Cardiology,Dr. Mehta,High
+P0043,Prescribe Medication,2026-05-04 01:43:00,Orthopedics,Dr. Sharma,Critical
+P0043,Follow-up,2026-05-04 04:11:00,General Medicine,Dr. Singh,Low
+P0043,Discharge,2026-05-04 07:37:00,Surgery,Dr. Mehta,High
+P0044,Patient Registration,2026-01-22 02:00:00,Cardiology,Dr. Mehta,Critical
+P0044,Initial Assessment,2026-01-22 04:09:00,Neurology,Dr. Sharma,Critical
+P0044,Doctor Consultation,2026-01-22 07:31:00,Cardiology,Dr. Sharma,Low
+P0044,Blood Test,2026-01-22 09:13:00,Orthopedics,Dr. Reddy,Low
+P0044,Diagnosis,2026-01-22 10:05:00,Radiology,Dr. Singh,High
+P0044,Prescribe Medication,2026-01-22 12:02:00,Orthopedics,Dr. Singh,High
+P0044,Follow-up,2026-01-22 14:18:00,Orthopedics,Dr. Singh,Critical
+P0044,Discharge,2026-01-22 15:03:00,Surgery,Dr. Kumar,Low
+P0045,Patient Registration,2026-03-15 17:00:00,Cardiology,Dr. Rao,Medium
+P0045,Initial Assessment,2026-03-15 19:05:00,Radiology,Dr. Mehta,Critical
+P0045,Doctor Consultation,2026-03-15 21:07:00,Cardiology,Dr. Kumar,Low
+P0045,Diagnosis,2026-03-15 22:47:00,Cardiology,Dr. Patel,High
+P0045,Prescribe Medication,2026-03-16 00:42:00,General Medicine,Dr. Kumar,Critical
+P0045,Discharge,2026-03-16 01:19:00,Emergency,Dr. Mehta,Low
+P0046,Patient Registration,2026-02-03 07:00:00,Neurology,Dr. Kumar,High
+P0046,Initial Assessment,2026-02-03 10:47:00,General Medicine,Dr. Singh,Low
+P0046,Doctor Consultation,2026-02-03 13:37:00,Orthopedics,Dr. Singh,High
+P0046,Blood Test,2026-02-03 16:48:00,Emergency,Dr. Rao,High
+P0046,X-Ray,2026-02-03 19:58:00,Surgery,Dr. Rao,Low
+P0046,Diagnosis,2026-02-03 21:31:00,Orthopedics,Dr. Patel,High
+P0046,Prescribe Medication,2026-02-03 22:17:00,Orthopedics,Dr. Singh,Medium
+P0046,Follow-up,2026-02-03 23:16:00,Neurology,Dr. Rao,Medium
+P0046,Follow-up,2026-02-04 03:12:00,Emergency,Dr. Patel,High
+P0046,Discharge,2026-02-04 04:01:00,Surgery,Dr. Patel,Medium
+P0047,Patient Registration,2026-01-10 07:00:00,Orthopedics,Dr. Kumar,High
+P0047,Initial Assessment,2026-01-10 07:27:00,General Medicine,Dr. Patel,High
+P0047,Doctor Consultation,2026-01-10 09:13:00,Radiology,Dr. Sharma,Medium
+P0047,Blood Test,2026-01-10 10:09:00,Orthopedics,Dr. Kumar,Critical
+P0047,X-Ray,2026-01-10 10:46:00,General Medicine,Dr. Kumar,Low
+P0047,Diagnosis,2026-01-10 11:29:00,Neurology,Dr. Singh,Medium
+P0047,Prescribe Medication,2026-01-10 13:25:00,Cardiology,Dr. Rao,High
+P0047,Follow-up,2026-01-10 14:25:00,Radiology,Dr. Patel,High
+P0047,Follow-up,2026-01-10 18:03:00,Orthopedics,Dr. Singh,Low
+P0047,Discharge,2026-01-10 18:36:00,General Medicine,Dr. Reddy,Low
+P0048,Patient Registration,2026-04-04 05:00:00,Cardiology,Dr. Kumar,Critical
+P0048,Initial Assessment,2026-04-04 07:24:00,Orthopedics,Dr. Rao,Critical
+P0048,Doctor Consultation,2026-04-04 08:53:00,General Medicine,Dr. Mehta,Low
+P0048,Blood Test,2026-04-04 10:41:00,Cardiology,Dr. Sharma,High
+P0048,Diagnosis,2026-04-04 13:54:00,Neurology,Dr. Singh,Critical
+P0048,Prescribe Medication,2026-04-04 16:28:00,Neurology,Dr. Patel,Low
+P0048,Follow-up,2026-04-04 17:44:00,Cardiology,Dr. Singh,Low
+P0048,Discharge,2026-04-04 18:05:00,General Medicine,Dr. Patel,Medium
+P0049,Patient Registration,2026-03-29 13:00:00,Radiology,Dr. Patel,Low
+P0049,Initial Assessment,2026-03-29 13:21:00,Cardiology,Dr. Kumar,Critical
+P0049,Doctor Consultation,2026-03-29 14:25:00,General Medicine,Dr. Rao,Medium
+P0049,X-Ray,2026-03-29 16:53:00,Orthopedics,Dr. Mehta,High
+P0049,Diagnosis,2026-03-29 17:31:00,Cardiology,Dr. Mehta,Low
+P0049,Prescribe Medication,2026-03-29 19:42:00,Emergency,Dr. Rao,Low
+P0049,Discharge,2026-03-29 23:42:00,Radiology,Dr. Singh,Critical
+P0050,Patient Registration,2026-05-23 21:00:00,Radiology,Dr. Sharma,Critical
+P0050,Initial Assessment,2026-05-23 21:25:00,Radiology,Dr. Reddy,Critical
+P0050,Doctor Consultation,2026-05-24 01:17:00,Neurology,Dr. Patel,Low
+P0050,Blood Test,2026-05-24 03:28:00,Surgery,Dr. Sharma,Medium
+P0050,X-Ray,2026-05-24 05:39:00,Orthopedics,Dr. Rao,Low
+P0050,Diagnosis,2026-05-24 07:40:00,Surgery,Dr. Patel,High
+P0050,Prescribe Medication,2026-05-24 08:56:00,Radiology,Dr. Mehta,Medium
+P0050,Follow-up,2026-05-24 09:35:00,Orthopedics,Dr. Kumar,Low
+P0050,Follow-up,2026-05-24 12:10:00,Orthopedics,Dr. Reddy,High
+P0050,Discharge,2026-05-24 13:59:00,Neurology,Dr. Mehta,Medium
+P0051,Patient Registration,2026-02-20 07:00:00,Radiology,Dr. Reddy,Medium
+P0051,Initial Assessment,2026-02-20 09:54:00,General Medicine,Dr. Mehta,Low
+P0051,Doctor Consultation,2026-02-20 10:59:00,Surgery,Dr. Kumar,Critical
+P0051,Blood Test,2026-02-20 13:17:00,Surgery,Dr. Singh,Critical
+P0051,Diagnosis,2026-02-20 16:31:00,Orthopedics,Dr. Kumar,High
+P0051,Prescribe Medication,2026-02-20 19:31:00,Radiology,Dr. Reddy,Critical
+P0051,Follow-up,2026-02-20 20:08:00,Cardiology,Dr. Rao,High
+P0051,Discharge,2026-02-20 23:51:00,Radiology,Dr. Singh,Low
+P0052,Patient Registration,2026-01-26 15:00:00,Radiology,Dr. Rao,Critical
+P0052,Initial Assessment,2026-01-26 15:29:00,Emergency,Dr. Patel,High
+P0052,Doctor Consultation,2026-01-26 16:08:00,Neurology,Dr. Mehta,Low
+P0052,Diagnosis,2026-01-26 19:05:00,Orthopedics,Dr. Singh,Critical
+P0052,Prescribe Medication,2026-01-26 21:23:00,Orthopedics,Dr. Singh,Low
+P0052,Discharge,2026-01-26 23:38:00,Surgery,Dr. Singh,Medium
+P0053,Patient Registration,2026-06-12 16:00:00,Orthopedics,Dr. Reddy,Low
+P0053,Initial Assessment,2026-06-12 18:15:00,Emergency,Dr. Mehta,High
+P0053,Doctor Consultation,2026-06-12 21:37:00,Emergency,Dr. Singh,Medium
+P0053,Diagnosis,2026-06-12 22:07:00,General Medicine,Dr. Kumar,Critical
+P0053,Prescribe Medication,2026-06-13 00:19:00,Orthopedics,Dr. Singh,Medium
+P0053,Discharge,2026-06-13 02:12:00,Radiology,Dr. Patel,Critical
+P0054,Patient Registration,2026-01-19 04:00:00,Surgery,Dr. Kumar,High
+P0054,Initial Assessment,2026-01-19 04:36:00,Radiology,Dr. Sharma,Critical
+P0054,Doctor Consultation,2026-01-19 06:08:00,Radiology,Dr. Kumar,Medium
+P0054,MRI Scan,2026-01-19 07:53:00,Emergency,Dr. Singh,Medium
+P0054,Diagnosis,2026-01-19 09:42:00,Radiology,Dr. Kumar,Critical
+P0054,Surgery Scheduled,2026-01-19 10:35:00,Orthopedics,Dr. Kumar,Low
+P0054,Surgery Completed,2026-01-19 12:14:00,Orthopedics,Dr. Rao,High
+P0054,ICU Monitoring,2026-01-19 16:02:00,General Medicine,Dr. Kumar,Low
+P0054,Ward Transfer,2026-01-19 19:07:00,Neurology,Dr. Rao,High
+P0054,Follow-up,2026-01-19 19:31:00,Radiology,Dr. Patel,Medium
+P0054,Discharge,2026-01-19 20:45:00,Radiology,Dr. Mehta,Critical
+P0055,Patient Registration,2026-02-17 06:00:00,General Medicine,Dr. Sharma,High
+P0055,Initial Assessment,2026-02-17 09:56:00,Surgery,Dr. Sharma,Low
+P0055,Doctor Consultation,2026-02-17 13:05:00,Radiology,Dr. Mehta,Medium
+P0055,X-Ray,2026-02-17 15:57:00,Cardiology,Dr. Reddy,Medium
+P0055,Diagnosis,2026-02-17 17:03:00,Surgery,Dr. Kumar,Medium
+P0055,Prescribe Medication,2026-02-17 20:27:00,Cardiology,Dr. Sharma,Critical
+P0055,Discharge,2026-02-17 22:20:00,Neurology,Dr. Kumar,Medium
+P0056,Patient Registration,2026-04-08 14:00:00,Surgery,Dr. Kumar,Critical
+P0056,Initial Assessment,2026-04-08 15:19:00,Orthopedics,Dr. Reddy,High
+P0056,Doctor Consultation,2026-04-08 19:06:00,Surgery,Dr. Rao,Medium
+P0056,Diagnosis,2026-04-08 21:00:00,Neurology,Dr. Singh,Critical
+P0056,Prescribe Medication,2026-04-08 23:18:00,Surgery,Dr. Patel,Critical
+P0056,Discharge,2026-04-09 01:46:00,Orthopedics,Dr. Rao,Medium
+P0057,Patient Registration,2026-02-17 13:00:00,Surgery,Dr. Patel,Low
+P0057,Initial Assessment,2026-02-17 16:04:00,Cardiology,Dr. Mehta,High
+P0057,Doctor Consultation,2026-02-17 18:45:00,Emergency,Dr. Kumar,Low
+P0057,X-Ray,2026-02-17 20:17:00,Emergency,Dr. Mehta,Medium
+P0057,Diagnosis,2026-02-17 21:46:00,Cardiology,Dr. Singh,Medium
+P0057,Prescribe Medication,2026-02-18 01:38:00,Cardiology,Dr. Sharma,Medium
+P0057,Discharge,2026-02-18 05:27:00,Cardiology,Dr. Patel,Low
+P0058,Patient Registration,2026-05-16 15:00:00,Orthopedics,Dr. Patel,Medium
+P0058,Initial Assessment,2026-05-16 16:58:00,Emergency,Dr. Patel,Medium
+P0058,Doctor Consultation,2026-05-16 17:25:00,Radiology,Dr. Sharma,High
+P0058,Blood Test,2026-05-16 21:07:00,General Medicine,Dr. Reddy,Low
+P0058,Diagnosis,2026-05-16 22:40:00,Surgery,Dr. Rao,Medium
+P0058,Prescribe Medication,2026-05-17 02:14:00,Neurology,Dr. Rao,Critical
+P0058,Follow-up,2026-05-17 05:11:00,Emergency,Dr. Sharma,Low
+P0058,Discharge,2026-05-17 06:36:00,General Medicine,Dr. Mehta,Medium
+P0059,Patient Registration,2026-05-25 19:00:00,Emergency,Dr. Mehta,High
+P0059,Initial Assessment,2026-05-25 20:20:00,Radiology,Dr. Sharma,Low
+P0059,Doctor Consultation,2026-05-25 21:41:00,Cardiology,Dr. Kumar,Critical
+P0059,Diagnosis,2026-05-25 22:17:00,Emergency,Dr. Mehta,Critical
+P0059,Prescribe Medication,2026-05-26 01:09:00,Orthopedics,Dr. Sharma,Medium
+P0059,Discharge,2026-05-26 04:32:00,General Medicine,Dr. Patel,Critical
+P0060,Patient Registration,2026-05-01 18:00:00,General Medicine,Dr. Singh,Critical
+P0060,Initial Assessment,2026-05-01 19:07:00,Neurology,Dr. Kumar,Low
+P0060,Doctor Consultation,2026-05-01 21:41:00,Radiology,Dr. Sharma,Low
+P0060,Diagnosis,2026-05-01 23:40:00,Surgery,Dr. Rao,Low
+P0060,Prescribe Medication,2026-05-02 02:42:00,Cardiology,Dr. Patel,High
+P0060,Discharge,2026-05-02 06:13:00,Emergency,Dr. Patel,Low
+P0061,Patient Registration,2026-02-05 17:00:00,Surgery,Dr. Singh,High
+P0061,Initial Assessment,2026-02-05 17:54:00,Emergency,Dr. Patel,High
+P0061,Doctor Consultation,2026-02-05 21:42:00,Neurology,Dr. Reddy,Critical
+P0061,X-Ray,2026-02-06 01:00:00,Cardiology,Dr. Kumar,Medium
+P0061,Diagnosis,2026-02-06 04:47:00,General Medicine,Dr. Sharma,Critical
+P0061,Prescribe Medication,2026-02-06 05:16:00,Radiology,Dr. Reddy,Low
+P0061,Discharge,2026-02-06 08:58:00,General Medicine,Dr. Sharma,High
+P0062,Patient Registration,2026-05-17 06:00:00,Surgery,Dr. Singh,Critical
+P0062,Initial Assessment,2026-05-17 07:24:00,Emergency,Dr. Mehta,Medium
+P0062,Doctor Consultation,2026-05-17 08:57:00,Radiology,Dr. Mehta,Low
+P0062,Diagnosis,2026-05-17 12:04:00,Radiology,Dr. Patel,Low
+P0062,Prescribe Medication,2026-05-17 15:48:00,Radiology,Dr. Rao,Critical
+P0062,Discharge,2026-05-17 19:18:00,Cardiology,Dr. Rao,High
+P0063,Patient Registration,2026-06-20 03:00:00,Radiology,Dr. Mehta,High
+P0063,Initial Assessment,2026-06-20 06:45:00,Emergency,Dr. Kumar,Critical
+P0063,Doctor Consultation,2026-06-20 07:25:00,Cardiology,Dr. Singh,Medium
+P0063,Blood Test,2026-06-20 10:04:00,Radiology,Dr. Patel,Low
+P0063,X-Ray,2026-06-20 10:44:00,Radiology,Dr. Kumar,High
+P0063,Diagnosis,2026-06-20 12:22:00,Cardiology,Dr. Singh,Critical
+P0063,Prescribe Medication,2026-06-20 13:24:00,Neurology,Dr. Rao,High
+P0063,Follow-up,2026-06-20 15:38:00,Emergency,Dr. Kumar,High
+P0063,Follow-up,2026-06-20 18:35:00,Cardiology,Dr. Patel,Low
+P0063,Discharge,2026-06-20 19:14:00,Neurology,Dr. Kumar,Critical
+P0064,Patient Registration,2026-02-24 22:00:00,Emergency,Dr. Reddy,Critical
+P0064,Initial Assessment,2026-02-24 22:28:00,General Medicine,Dr. Sharma,Medium
+P0064,Doctor Consultation,2026-02-25 02:07:00,Neurology,Dr. Patel,High
+P0064,Diagnosis,2026-02-25 04:05:00,Orthopedics,Dr. Sharma,Medium
+P0064,Prescribe Medication,2026-02-25 07:18:00,Cardiology,Dr. Patel,High
+P0064,Discharge,2026-02-25 09:31:00,Surgery,Dr. Sharma,Medium
+P0065,Patient Registration,2026-05-17 04:00:00,Radiology,Dr. Kumar,High
+P0065,Initial Assessment,2026-05-17 05:23:00,Emergency,Dr. Sharma,Medium
+P0065,Doctor Consultation,2026-05-17 07:50:00,Orthopedics,Dr. Rao,Low
+P0065,MRI Scan,2026-05-17 09:17:00,Surgery,Dr. Patel,Critical
+P0065,Diagnosis,2026-05-17 10:31:00,Orthopedics,Dr. Patel,Critical
+P0065,Surgery Scheduled,2026-05-17 11:42:00,Emergency,Dr. Reddy,Low
+P0065,Surgery Completed,2026-05-17 13:57:00,General Medicine,Dr. Kumar,Critical
+P0065,ICU Monitoring,2026-05-17 14:39:00,Surgery,Dr. Kumar,High
+P0065,Ward Transfer,2026-05-17 17:49:00,Radiology,Dr. Kumar,Low
+P0065,Follow-up,2026-05-17 20:29:00,Orthopedics,Dr. Patel,High
+P0065,Discharge,2026-05-18 00:26:00,General Medicine,Dr. Kumar,Medium
+P0066,Patient Registration,2026-06-23 23:00:00,General Medicine,Dr. Sharma,Medium
+P0066,Initial Assessment,2026-06-24 02:42:00,General Medicine,Dr. Reddy,Critical
+P0066,Doctor Consultation,2026-06-24 03:08:00,Radiology,Dr. Singh,High
+P0066,MRI Scan,2026-06-24 05:27:00,Surgery,Dr. Singh,Medium
+P0066,Diagnosis,2026-06-24 08:23:00,Emergency,Dr. Sharma,High
+P0066,Surgery Scheduled,2026-06-24 10:24:00,Neurology,Dr. Kumar,Critical
+P0066,Surgery Completed,2026-06-24 12:58:00,Cardiology,Dr. Mehta,Critical
+P0066,ICU Monitoring,2026-06-24 16:48:00,Orthopedics,Dr. Sharma,Medium
+P0066,Ward Transfer,2026-06-24 18:29:00,Neurology,Dr. Sharma,Critical
+P0066,Follow-up,2026-06-24 20:48:00,Neurology,Dr. Singh,High
+P0066,Discharge,2026-06-24 21:40:00,Surgery,Dr. Mehta,Medium
+P0067,Patient Registration,2026-05-29 00:00:00,Orthopedics,Dr. Mehta,Low
+P0067,Initial Assessment,2026-05-29 03:52:00,Emergency,Dr. Singh,Medium
+P0067,Doctor Consultation,2026-05-29 05:29:00,General Medicine,Dr. Reddy,High
+P0067,X-Ray,2026-05-29 08:50:00,General Medicine,Dr. Patel,High
+P0067,Diagnosis,2026-05-29 12:46:00,Emergency,Dr. Patel,Medium
+P0067,Prescribe Medication,2026-05-29 15:48:00,Orthopedics,Dr. Patel,Medium
+P0067,Discharge,2026-05-29 18:48:00,Radiology,Dr. Singh,Low
+P0068,Patient Registration,2026-02-22 23:00:00,General Medicine,Dr. Kumar,High
+P0068,Initial Assessment,2026-02-23 02:55:00,Orthopedics,Dr. Sharma,Low
+P0068,Doctor Consultation,2026-02-23 03:35:00,Emergency,Dr. Kumar,High
+P0068,X-Ray,2026-02-23 06:41:00,General Medicine,Dr. Mehta,Critical
+P0068,Diagnosis,2026-02-23 09:39:00,Neurology,Dr. Sharma,Critical
+P0068,Prescribe Medication,2026-02-23 12:39:00,Orthopedics,Dr. Patel,High
+P0068,Discharge,2026-02-23 15:02:00,General Medicine,Dr. Mehta,Critical
+P0069,Patient Registration,2026-01-26 05:00:00,Neurology,Dr. Sharma,Medium
+P0069,Initial Assessment,2026-01-26 07:12:00,Cardiology,Dr. Rao,Critical
+P0069,Doctor Consultation,2026-01-26 08:24:00,Radiology,Dr. Singh,Medium
+P0069,Blood Test,2026-01-26 10:04:00,Surgery,Dr. Kumar,High
+P0069,X-Ray,2026-01-26 13:31:00,Surgery,Dr. Patel,Critical
+P0069,Diagnosis,2026-01-26 14:24:00,Surgery,Dr. Patel,Low
+P0069,Prescribe Medication,2026-01-26 16:05:00,General Medicine,Dr. Rao,Low
+P0069,Follow-up,2026-01-26 17:33:00,Cardiology,Dr. Reddy,Medium
+P0069,Follow-up,2026-01-26 18:17:00,Emergency,Dr. Patel,Critical
+P0069,Discharge,2026-01-26 21:14:00,Cardiology,Dr. Reddy,Medium
+P0070,Patient Registration,2026-04-18 01:00:00,General Medicine,Dr. Mehta,Medium
+P0070,Initial Assessment,2026-04-18 03:27:00,Orthopedics,Dr. Rao,Critical
+P0070,Doctor Consultation,2026-04-18 05:05:00,Cardiology,Dr. Sharma,Low
+P0070,MRI Scan,2026-04-18 07:05:00,Orthopedics,Dr. Rao,Medium
+P0070,Diagnosis,2026-04-18 08:20:00,Orthopedics,Dr. Patel,Low
+P0070,Surgery Scheduled,2026-04-18 08:52:00,Radiology,Dr. Rao,Critical
+P0070,Surgery Completed,2026-04-18 10:25:00,Orthopedics,Dr. Sharma,Low
+P0070,ICU Monitoring,2026-04-18 12:35:00,General Medicine,Dr. Patel,High
+P0070,Ward Transfer,2026-04-18 16:10:00,Cardiology,Dr. Patel,Low
+P0070,Follow-up,2026-04-18 18:12:00,Emergency,Dr. Singh,Medium
+P0070,Discharge,2026-04-18 20:04:00,Orthopedics,Dr. Patel,Low
+P0071,Patient Registration,2026-06-04 01:00:00,Surgery,Dr. Singh,High
+P0071,Initial Assessment,2026-06-04 04:51:00,Orthopedics,Dr. Kumar,Low
+P0071,Doctor Consultation,2026-06-04 05:43:00,Emergency,Dr. Rao,High
+P0071,Diagnosis,2026-06-04 09:26:00,Radiology,Dr. Singh,High
+P0071,Prescribe Medication,2026-06-04 12:59:00,General Medicine,Dr. Reddy,Critical
+P0071,Discharge,2026-06-04 15:27:00,Emergency,Dr. Sharma,Low
+P0072,Patient Registration,2026-06-12 00:00:00,Orthopedics,Dr. Rao,Medium
+P0072,Initial Assessment,2026-06-12 02:55:00,Orthopedics,Dr. Reddy,High
+P0072,Doctor Consultation,2026-06-12 05:51:00,Radiology,Dr. Reddy,Critical
+P0072,MRI Scan,2026-06-12 08:48:00,Neurology,Dr. Mehta,High
+P0072,Diagnosis,2026-06-12 11:39:00,Radiology,Dr. Singh,Critical
+P0072,Surgery Scheduled,2026-06-12 15:00:00,Orthopedics,Dr. Patel,Critical
+P0072,Surgery Completed,2026-06-12 18:48:00,Emergency,Dr. Patel,High
+P0072,ICU Monitoring,2026-06-12 22:00:00,Emergency,Dr. Rao,High
+P0072,Ward Transfer,2026-06-13 01:43:00,Neurology,Dr. Mehta,Low
+P0072,Follow-up,2026-06-13 04:35:00,Cardiology,Dr. Patel,Medium
+P0072,Discharge,2026-06-13 07:59:00,Emergency,Dr. Singh,Critical
+P0073,Patient Registration,2026-05-11 02:00:00,General Medicine,Dr. Mehta,Medium
+P0073,Initial Assessment,2026-05-11 02:28:00,Orthopedics,Dr. Kumar,Low
+P0073,Doctor Consultation,2026-05-11 03:36:00,Emergency,Dr. Rao,High
+P0073,Diagnosis,2026-05-11 05:43:00,General Medicine,Dr. Rao,Medium
+P0073,Prescribe Medication,2026-05-11 07:48:00,Orthopedics,Dr. Mehta,Critical
+P0073,Discharge,2026-05-11 11:45:00,Neurology,Dr. Kumar,Low
+P0074,Patient Registration,2026-06-27 09:00:00,General Medicine,Dr. Singh,High
+P0074,Initial Assessment,2026-06-27 12:09:00,Cardiology,Dr. Singh,Critical
+P0074,Doctor Consultation,2026-06-27 13:49:00,General Medicine,Dr. Rao,High
+P0074,X-Ray,2026-06-27 16:28:00,Radiology,Dr. Kumar,High
+P0074,Diagnosis,2026-06-27 19:24:00,Cardiology,Dr. Reddy,Medium
+P0074,Prescribe Medication,2026-06-27 20:55:00,Orthopedics,Dr. Patel,Medium
+P0074,Discharge,2026-06-27 22:31:00,Surgery,Dr. Patel,Medium
+P0075,Patient Registration,2026-04-19 13:00:00,Cardiology,Dr. Patel,High
+P0075,Initial Assessment,2026-04-19 14:33:00,Emergency,Dr. Singh,Critical
+P0075,Doctor Consultation,2026-04-19 16:34:00,Surgery,Dr. Patel,Medium
+P0075,Blood Test,2026-04-19 18:08:00,Emergency,Dr. Patel,Low
+P0075,X-Ray,2026-04-19 19:56:00,Cardiology,Dr. Kumar,High
+P0075,Diagnosis,2026-04-19 23:27:00,Cardiology,Dr. Reddy,Medium
+P0075,Prescribe Medication,2026-04-20 03:18:00,Orthopedics,Dr. Patel,High
+P0075,Follow-up,2026-04-20 04:13:00,Emergency,Dr. Singh,Medium
+P0075,Follow-up,2026-04-20 05:35:00,Emergency,Dr. Kumar,Medium
+P0075,Discharge,2026-04-20 08:38:00,General Medicine,Dr. Sharma,Low
+P0076,Patient Registration,2026-06-11 13:00:00,Emergency,Dr. Kumar,Medium
+P0076,Initial Assessment,2026-06-11 13:21:00,Orthopedics,Dr. Reddy,Critical
+P0076,Doctor Consultation,2026-06-11 16:28:00,Cardiology,Dr. Rao,Medium
+P0076,MRI Scan,2026-06-11 20:01:00,Radiology,Dr. Patel,High
+P0076,Diagnosis,2026-06-11 23:06:00,Emergency,Dr. Mehta,Low
+P0076,Surgery Scheduled,2026-06-12 02:12:00,Orthopedics,Dr. Reddy,Low
+P0076,Surgery Completed,2026-06-12 03:16:00,Cardiology,Dr. Mehta,Medium
+P0076,ICU Monitoring,2026-06-12 03:45:00,Surgery,Dr. Rao,Critical
+P0076,Ward Transfer,2026-06-12 04:52:00,Neurology,Dr. Mehta,High
+P0076,Follow-up,2026-06-12 05:21:00,Emergency,Dr. Patel,Low
+P0076,Discharge,2026-06-12 07:06:00,Radiology,Dr. Rao,Critical
+P0077,Patient Registration,2026-06-10 02:00:00,Radiology,Dr. Reddy,Low
+P0077,Initial Assessment,2026-06-10 03:44:00,General Medicine,Dr. Kumar,Critical
+P0077,Doctor Consultation,2026-06-10 06:49:00,Radiology,Dr. Kumar,Medium
+P0077,Diagnosis,2026-06-10 07:12:00,Neurology,Dr. Patel,High
+P0077,Prescribe Medication,2026-06-10 09:57:00,Neurology,Dr. Mehta,Medium
+P0077,Discharge,2026-06-10 11:01:00,Orthopedics,Dr. Mehta,Critical
+P0078,Patient Registration,2026-06-26 05:00:00,Radiology,Dr. Sharma,Critical
+P0078,Initial Assessment,2026-06-26 08:11:00,Emergency,Dr. Reddy,Medium
+P0078,Doctor Consultation,2026-06-26 10:33:00,Radiology,Dr. Reddy,Low
+P0078,Blood Test,2026-06-26 11:59:00,Cardiology,Dr. Reddy,Critical
+P0078,X-Ray,2026-06-26 15:31:00,Radiology,Dr. Patel,High
+P0078,Diagnosis,2026-06-26 18:20:00,Neurology,Dr. Singh,Low
+P0078,Prescribe Medication,2026-06-26 19:46:00,Neurology,Dr. Patel,Medium
+P0078,Follow-up,2026-06-26 20:21:00,Neurology,Dr. Sharma,Critical
+P0078,Follow-up,2026-06-26 21:59:00,General Medicine,Dr. Rao,High
+P0078,Discharge,2026-06-27 01:15:00,Emergency,Dr. Kumar,High
+P0079,Patient Registration,2026-03-17 17:00:00,General Medicine,Dr. Reddy,Critical
+P0079,Initial Assessment,2026-03-17 17:59:00,Cardiology,Dr. Kumar,High
+P0079,Doctor Consultation,2026-03-17 20:05:00,Neurology,Dr. Singh,Critical
+P0079,Diagnosis,2026-03-17 23:38:00,Orthopedics,Dr. Mehta,Medium
+P0079,Prescribe Medication,2026-03-18 03:13:00,General Medicine,Dr. Kumar,Low
+P0079,Discharge,2026-03-18 05:47:00,Cardiology,Dr. Singh,High
+P0080,Patient Registration,2026-02-08 15:00:00,Emergency,Dr. Mehta,Medium
+P0080,Initial Assessment,2026-02-08 17:46:00,Orthopedics,Dr. Reddy,Medium
+P0080,Doctor Consultation,2026-02-08 19:29:00,Surgery,Dr. Singh,Critical
+P0080,Diagnosis,2026-02-08 20:18:00,Neurology,Dr. Reddy,Critical
+P0080,Prescribe Medication,2026-02-08 21:01:00,Orthopedics,Dr. Rao,Low
+P0080,Discharge,2026-02-08 23:17:00,General Medicine,Dr. Singh,Critical
+P0081,Patient Registration,2026-01-21 00:00:00,Orthopedics,Dr. Rao,High
+P0081,Initial Assessment,2026-01-21 03:25:00,Emergency,Dr. Rao,High
+P0081,Doctor Consultation,2026-01-21 07:14:00,Emergency,Dr. Kumar,Medium
+P0081,Diagnosis,2026-01-21 10:02:00,Emergency,Dr. Sharma,Critical
+P0081,Prescribe Medication,2026-01-21 11:50:00,Neurology,Dr. Sharma,Low
+P0081,Discharge,2026-01-21 12:27:00,Cardiology,Dr. Sharma,High
+P0082,Patient Registration,2026-02-16 13:00:00,Surgery,Dr. Kumar,Critical
+P0082,Initial Assessment,2026-02-16 14:55:00,Cardiology,Dr. Rao,Critical
+P0082,Doctor Consultation,2026-02-16 16:51:00,Emergency,Dr. Kumar,Medium
+P0082,X-Ray,2026-02-16 19:58:00,Surgery,Dr. Patel,Low
+P0082,Diagnosis,2026-02-16 21:03:00,Orthopedics,Dr. Rao,Medium
+P0082,Prescribe Medication,2026-02-17 00:29:00,General Medicine,Dr. Mehta,Low
+P0082,Discharge,2026-02-17 04:02:00,Emergency,Dr. Patel,Critical
+P0083,Patient Registration,2026-05-26 02:00:00,Orthopedics,Dr. Rao,Medium
+P0083,Initial Assessment,2026-05-26 03:23:00,Cardiology,Dr. Patel,Medium
+P0083,Doctor Consultation,2026-05-26 04:53:00,General Medicine,Dr. Kumar,Low
+P0083,Diagnosis,2026-05-26 05:21:00,Surgery,Dr. Kumar,Critical
+P0083,Prescribe Medication,2026-05-26 08:18:00,Surgery,Dr. Sharma,Medium
+P0083,Discharge,2026-05-26 09:30:00,Emergency,Dr. Sharma,Low
+P0084,Patient Registration,2026-01-17 22:00:00,General Medicine,Dr. Kumar,Low
+P0084,Initial Assessment,2026-01-18 00:02:00,Cardiology,Dr. Reddy,Medium
+P0084,Doctor Consultation,2026-01-18 03:35:00,Surgery,Dr. Mehta,Low
+P0084,Diagnosis,2026-01-18 04:30:00,Orthopedics,Dr. Patel,Medium
+P0084,Prescribe Medication,2026-01-18 08:18:00,Neurology,Dr. Singh,High
+P0084,Discharge,2026-01-18 11:05:00,Orthopedics,Dr. Mehta,High
+P0085,Patient Registration,2026-02-19 05:00:00,Neurology,Dr. Singh,Medium
+P0085,Initial Assessment,2026-02-19 07:05:00,Radiology,Dr. Patel,Low
+P0085,Doctor Consultation,2026-02-19 09:47:00,Orthopedics,Dr. Kumar,Medium
+P0085,MRI Scan,2026-02-19 12:47:00,Neurology,Dr. Rao,Critical
+P0085,Diagnosis,2026-02-19 13:19:00,Radiology,Dr. Kumar,Critical
+P0085,Surgery Scheduled,2026-02-19 17:00:00,Orthopedics,Dr. Patel,Critical
+P0085,Surgery Completed,2026-02-19 19:04:00,General Medicine,Dr. Patel,Critical
+P0085,ICU Monitoring,2026-02-19 20:11:00,Surgery,Dr. Singh,Critical
+P0085,Ward Transfer,2026-02-19 21:32:00,Surgery,Dr. Reddy,High
+P0085,Follow-up,2026-02-20 01:31:00,Neurology,Dr. Reddy,Critical
+P0085,Discharge,2026-02-20 02:05:00,Orthopedics,Dr. Rao,Critical
+P0086,Patient Registration,2026-02-16 02:00:00,Cardiology,Dr. Reddy,High
+P0086,Initial Assessment,2026-02-16 03:12:00,Radiology,Dr. Kumar,Low
+P0086,Doctor Consultation,2026-02-16 05:27:00,Surgery,Dr. Patel,Low
+P0086,Diagnosis,2026-02-16 08:04:00,Neurology,Dr. Mehta,Medium
+P0086,Prescribe Medication,2026-02-16 08:37:00,Radiology,Dr. Rao,Low
+P0086,Discharge,2026-02-16 09:15:00,General Medicine,Dr. Mehta,Medium
+P0087,Patient Registration,2026-04-24 23:00:00,Radiology,Dr. Sharma,Medium
+P0087,Initial Assessment,2026-04-25 00:08:00,Neurology,Dr. Sharma,Critical
+P0087,Doctor Consultation,2026-04-25 01:30:00,Neurology,Dr. Singh,Medium
+P0087,X-Ray,2026-04-25 03:31:00,General Medicine,Dr. Singh,High
+P0087,Diagnosis,2026-04-25 07:09:00,Radiology,Dr. Rao,Critical
+P0087,Prescribe Medication,2026-04-25 09:45:00,Neurology,Dr. Patel,High
+P0087,Discharge,2026-04-25 11:11:00,Radiology,Dr. Singh,Critical
+P0088,Patient Registration,2026-06-10 14:00:00,Surgery,Dr. Mehta,High
+P0088,Initial Assessment,2026-06-10 15:12:00,Radiology,Dr. Patel,Critical
+P0088,Doctor Consultation,2026-06-10 15:43:00,Orthopedics,Dr. Mehta,Medium
+P0088,Blood Test,2026-06-10 19:12:00,General Medicine,Dr. Sharma,High
+P0088,Diagnosis,2026-06-10 21:53:00,Orthopedics,Dr. Singh,Critical
+P0088,Prescribe Medication,2026-06-10 23:28:00,General Medicine,Dr. Reddy,High
+P0088,Follow-up,2026-06-11 00:46:00,Cardiology,Dr. Singh,Medium
+P0088,Discharge,2026-06-11 03:13:00,Orthopedics,Dr. Kumar,High
+P0089,Patient Registration,2026-06-17 18:00:00,Cardiology,Dr. Reddy,High
+P0089,Initial Assessment,2026-06-17 19:03:00,General Medicine,Dr. Kumar,Critical
+P0089,Doctor Consultation,2026-06-17 20:10:00,Orthopedics,Dr. Kumar,Low
+P0089,Blood Test,2026-06-17 22:44:00,Emergency,Dr. Mehta,Low
+P0089,X-Ray,2026-06-18 02:33:00,Neurology,Dr. Sharma,Low
+P0089,Diagnosis,2026-06-18 04:38:00,General Medicine,Dr. Mehta,Medium
+P0089,Prescribe Medication,2026-06-18 05:15:00,Neurology,Dr. Reddy,Low
+P0089,Follow-up,2026-06-18 06:30:00,Orthopedics,Dr. Rao,High
+P0089,Follow-up,2026-06-18 07:05:00,Orthopedics,Dr. Kumar,Critical
+P0089,Discharge,2026-06-18 10:13:00,Cardiology,Dr. Sharma,Low
+P0090,Patient Registration,2026-05-21 17:00:00,Emergency,Dr. Sharma,High
+P0090,Initial Assessment,2026-05-21 19:37:00,Radiology,Dr. Sharma,Critical
+P0090,Doctor Consultation,2026-05-21 23:23:00,General Medicine,Dr. Sharma,Low
+P0090,Diagnosis,2026-05-22 01:57:00,General Medicine,Dr. Reddy,Medium
+P0090,Prescribe Medication,2026-05-22 04:55:00,Orthopedics,Dr. Patel,High
+P0090,Discharge,2026-05-22 06:23:00,Surgery,Dr. Rao,Low
+P0091,Patient Registration,2026-06-07 00:00:00,Orthopedics,Dr. Reddy,Medium
+P0091,Initial Assessment,2026-06-07 01:36:00,Neurology,Dr. Mehta,Low
+P0091,Doctor Consultation,2026-06-07 04:43:00,Surgery,Dr. Kumar,Low
+P0091,Blood Test,2026-06-07 05:26:00,Cardiology,Dr. Rao,Critical
+P0091,X-Ray,2026-06-07 08:07:00,Cardiology,Dr. Sharma,Low
+P0091,Diagnosis,2026-06-07 11:26:00,General Medicine,Dr. Sharma,Critical
+P0091,Prescribe Medication,2026-06-07 15:22:00,Cardiology,Dr. Kumar,High
+P0091,Follow-up,2026-06-07 18:06:00,Surgery,Dr. Sharma,Low
+P0091,Follow-up,2026-06-07 19:24:00,General Medicine,Dr. Mehta,Critical
+P0091,Discharge,2026-06-07 20:53:00,Emergency,Dr. Sharma,High
+P0092,Patient Registration,2026-01-12 13:00:00,General Medicine,Dr. Mehta,High
+P0092,Initial Assessment,2026-01-12 13:24:00,General Medicine,Dr. Singh,Medium
+P0092,Doctor Consultation,2026-01-12 16:56:00,Surgery,Dr. Kumar,Critical
+P0092,Diagnosis,2026-01-12 17:35:00,Radiology,Dr. Reddy,Medium
+P0092,Prescribe Medication,2026-01-12 20:20:00,Surgery,Dr. Mehta,Critical
+P0092,Discharge,2026-01-12 23:33:00,Orthopedics,Dr. Patel,Critical
+P0093,Patient Registration,2026-01-28 02:00:00,Orthopedics,Dr. Kumar,High
+P0093,Initial Assessment,2026-01-28 02:33:00,Emergency,Dr. Rao,Medium
+P0093,Doctor Consultation,2026-01-28 06:27:00,Emergency,Dr. Patel,Critical
+P0093,X-Ray,2026-01-28 10:05:00,Radiology,Dr. Sharma,High
+P0093,Diagnosis,2026-01-28 13:45:00,Cardiology,Dr. Rao,Medium
+P0093,Prescribe Medication,2026-01-28 15:36:00,Orthopedics,Dr. Rao,Critical
+P0093,Discharge,2026-01-28 16:43:00,Neurology,Dr. Singh,Critical
+P0094,Patient Registration,2026-04-12 03:00:00,Surgery,Dr. Reddy,Low
+P0094,Initial Assessment,2026-04-12 03:41:00,Radiology,Dr. Reddy,Critical
+P0094,Doctor Consultation,2026-04-12 07:03:00,Surgery,Dr. Kumar,Medium
+P0094,Diagnosis,2026-04-12 10:32:00,Cardiology,Dr. Patel,High
+P0094,Prescribe Medication,2026-04-12 11:19:00,Emergency,Dr. Sharma,High
+P0094,Discharge,2026-04-12 13:32:00,Radiology,Dr. Mehta,High
+P0095,Patient Registration,2026-01-31 03:00:00,General Medicine,Dr. Rao,Critical
+P0095,Initial Assessment,2026-01-31 05:42:00,Orthopedics,Dr. Singh,Critical
+P0095,Doctor Consultation,2026-01-31 06:28:00,Emergency,Dr. Sharma,High
+P0095,X-Ray,2026-01-31 09:09:00,Emergency,Dr. Singh,High
+P0095,Diagnosis,2026-01-31 11:07:00,Emergency,Dr. Patel,Critical
+P0095,Prescribe Medication,2026-01-31 13:06:00,Surgery,Dr. Sharma,Medium
+P0095,Discharge,2026-01-31 15:52:00,Orthopedics,Dr. Reddy,Critical
+P0096,Patient Registration,2026-04-03 02:00:00,Radiology,Dr. Patel,Critical
+P0096,Initial Assessment,2026-04-03 02:57:00,Emergency,Dr. Reddy,Critical
+P0096,Doctor Consultation,2026-04-03 04:27:00,Cardiology,Dr. Patel,Critical
+P0096,X-Ray,2026-04-03 08:07:00,Emergency,Dr. Patel,High
+P0096,Diagnosis,2026-04-03 09:30:00,Neurology,Dr. Kumar,Critical
+P0096,Prescribe Medication,2026-04-03 12:22:00,Orthopedics,Dr. Reddy,Critical
+P0096,Discharge,2026-04-03 13:09:00,General Medicine,Dr. Patel,Low
+P0097,Patient Registration,2026-05-11 00:00:00,Surgery,Dr. Mehta,High
+P0097,Initial Assessment,2026-05-11 02:12:00,Radiology,Dr. Rao,Medium
+P0097,Doctor Consultation,2026-05-11 03:48:00,Radiology,Dr. Singh,Medium
+P0097,MRI Scan,2026-05-11 06:10:00,Radiology,Dr. Reddy,Critical
+P0097,Diagnosis,2026-05-11 07:51:00,Radiology,Dr. Kumar,Critical
+P0097,Surgery Scheduled,2026-05-11 10:38:00,Surgery,Dr. Reddy,High
+P0097,Surgery Completed,2026-05-11 12:34:00,Radiology,Dr. Mehta,Critical
+P0097,ICU Monitoring,2026-05-11 14:27:00,Emergency,Dr. Singh,Medium
+P0097,Ward Transfer,2026-05-11 17:18:00,Orthopedics,Dr. Reddy,Low
+P0097,Follow-up,2026-05-11 20:44:00,Cardiology,Dr. Kumar,Medium
+P0097,Discharge,2026-05-11 22:56:00,Surgery,Dr. Patel,Low
+P0098,Patient Registration,2026-06-20 18:00:00,General Medicine,Dr. Kumar,High
+P0098,Initial Assessment,2026-06-20 19:21:00,Radiology,Dr. Kumar,Medium
+P0098,Doctor Consultation,2026-06-20 22:44:00,Cardiology,Dr. Mehta,Critical
+P0098,Blood Test,2026-06-20 23:22:00,Cardiology,Dr. Singh,Critical
+P0098,X-Ray,2026-06-21 02:11:00,Cardiology,Dr. Singh,Critical
+P0098,Diagnosis,2026-06-21 04:50:00,Emergency,Dr. Mehta,High
+P0098,Prescribe Medication,2026-06-21 08:09:00,Surgery,Dr. Singh,Low
+P0098,Follow-up,2026-06-21 08:56:00,Surgery,Dr. Reddy,High
+P0098,Follow-up,2026-06-21 09:58:00,Neurology,Dr. Singh,Low
+P0098,Discharge,2026-06-21 12:42:00,Neurology,Dr. Kumar,Critical
+P0099,Patient Registration,2026-05-28 06:00:00,Emergency,Dr. Sharma,Low
+P0099,Initial Assessment,2026-05-28 07:26:00,General Medicine,Dr. Singh,Medium
+P0099,Doctor Consultation,2026-05-28 09:40:00,Radiology,Dr. Rao,Critical
+P0099,MRI Scan,2026-05-28 13:17:00,Neurology,Dr. Singh,Medium
+P0099,Diagnosis,2026-05-28 15:05:00,Emergency,Dr. Rao,Low
+P0099,Surgery Scheduled,2026-05-28 16:40:00,Cardiology,Dr. Sharma,Low
+P0099,Surgery Completed,2026-05-28 20:32:00,Neurology,Dr. Reddy,High
+P0099,ICU Monitoring,2026-05-28 22:11:00,Radiology,Dr. Rao,Medium
+P0099,Ward Transfer,2026-05-29 00:44:00,Cardiology,Dr. Patel,Critical
+P0099,Follow-up,2026-05-29 01:28:00,Cardiology,Dr. Kumar,Critical
+P0099,Discharge,2026-05-29 03:09:00,Emergency,Dr. Patel,Low
+P0100,Patient Registration,2026-01-09 01:00:00,Surgery,Dr. Patel,Low
+P0100,Initial Assessment,2026-01-09 04:13:00,Surgery,Dr. Reddy,Medium
+P0100,Doctor Consultation,2026-01-09 06:45:00,General Medicine,Dr. Singh,Medium
+P0100,Blood Test,2026-01-09 08:29:00,Orthopedics,Dr. Rao,Critical
+P0100,Diagnosis,2026-01-09 09:48:00,Surgery,Dr. Rao,Medium
+P0100,Prescribe Medication,2026-01-09 10:55:00,Neurology,Dr. Kumar,Critical
+P0100,Follow-up,2026-01-09 12:56:00,Emergency,Dr. Kumar,Medium
+P0100,Discharge,2026-01-09 15:11:00,Orthopedics,Dr. Rao,Critical
+P0101,Patient Registration,2026-03-12 13:00:00,Radiology,Dr. Mehta,Low
+P0101,Initial Assessment,2026-03-12 15:47:00,Emergency,Dr. Mehta,Medium
+P0101,Doctor Consultation,2026-03-12 17:40:00,Radiology,Dr. Reddy,Critical
+P0101,X-Ray,2026-03-12 18:29:00,Radiology,Dr. Kumar,Critical
+P0101,Diagnosis,2026-03-12 21:04:00,Neurology,Dr. Patel,Critical
+P0101,Prescribe Medication,2026-03-13 00:00:00,Cardiology,Dr. Singh,Low
+P0101,Discharge,2026-03-13 01:49:00,Radiology,Dr. Mehta,Critical
+P0102,Patient Registration,2026-04-12 20:00:00,Orthopedics,Dr. Singh,Low
+P0102,Initial Assessment,2026-04-12 23:12:00,General Medicine,Dr. Patel,Low
+P0102,Doctor Consultation,2026-04-13 00:33:00,Radiology,Dr. Sharma,Medium
+P0102,X-Ray,2026-04-13 02:28:00,Neurology,Dr. Reddy,Critical
+P0102,Diagnosis,2026-04-13 04:35:00,Orthopedics,Dr. Reddy,Critical
+P0102,Prescribe Medication,2026-04-13 06:43:00,General Medicine,Dr. Rao,Medium
+P0102,Discharge,2026-04-13 09:25:00,General Medicine,Dr. Rao,High
+P0103,Patient Registration,2026-04-18 17:00:00,Surgery,Dr. Rao,Low
+P0103,Initial Assessment,2026-04-18 18:51:00,Emergency,Dr. Rao,Medium
+P0103,Doctor Consultation,2026-04-18 20:00:00,Surgery,Dr. Rao,Critical
+P0103,X-Ray,2026-04-18 22:04:00,Neurology,Dr. Rao,Critical
+P0103,Diagnosis,2026-04-19 01:25:00,Surgery,Dr. Rao,Critical
+P0103,Prescribe Medication,2026-04-19 02:27:00,Emergency,Dr. Singh,Low
+P0103,Discharge,2026-04-19 06:10:00,Surgery,Dr. Reddy,High
+P0104,Patient Registration,2026-03-19 01:00:00,Orthopedics,Dr. Patel,Medium
+P0104,Initial Assessment,2026-03-19 04:39:00,Cardiology,Dr. Singh,Critical
+P0104,Doctor Consultation,2026-03-19 07:19:00,Orthopedics,Dr. Sharma,Low
+P0104,MRI Scan,2026-03-19 08:47:00,Surgery,Dr. Singh,High
+P0104,Diagnosis,2026-03-19 11:25:00,Surgery,Dr. Mehta,Low
+P0104,Surgery Scheduled,2026-03-19 14:59:00,Neurology,Dr. Rao,Medium
+P0104,Surgery Completed,2026-03-19 17:07:00,Emergency,Dr. Kumar,Medium
+P0104,ICU Monitoring,2026-03-19 18:43:00,Surgery,Dr. Sharma,Critical
+P0104,Ward Transfer,2026-03-19 20:10:00,Radiology,Dr. Mehta,Low
+P0104,Follow-up,2026-03-19 22:22:00,Surgery,Dr. Sharma,Medium
+P0104,Discharge,2026-03-19 23:35:00,Surgery,Dr. Kumar,High
+P0105,Patient Registration,2026-05-27 11:00:00,General Medicine,Dr. Singh,Medium
+P0105,Initial Assessment,2026-05-27 14:40:00,General Medicine,Dr. Mehta,Medium
+P0105,Doctor Consultation,2026-05-27 18:26:00,Emergency,Dr. Singh,High
+P0105,Diagnosis,2026-05-27 21:02:00,Radiology,Dr. Singh,Medium
+P0105,Prescribe Medication,2026-05-27 22:44:00,Neurology,Dr. Patel,High
+P0105,Discharge,2026-05-28 01:30:00,Radiology,Dr. Mehta,Low
+P0106,Patient Registration,2026-01-21 13:00:00,Radiology,Dr. Mehta,Medium
+P0106,Initial Assessment,2026-01-21 16:19:00,Surgery,Dr. Reddy,Medium
+P0106,Doctor Consultation,2026-01-21 17:16:00,Neurology,Dr. Patel,Medium
+P0106,Blood Test,2026-01-21 20:50:00,Surgery,Dr. Kumar,Critical
+P0106,X-Ray,2026-01-21 23:15:00,General Medicine,Dr. Singh,High
+P0106,Diagnosis,2026-01-22 02:15:00,Cardiology,Dr. Rao,Critical
+P0106,Prescribe Medication,2026-01-22 02:54:00,Neurology,Dr. Mehta,Low
+P0106,Follow-up,2026-01-22 04:57:00,Orthopedics,Dr. Kumar,High
+P0106,Follow-up,2026-01-22 08:14:00,Radiology,Dr. Rao,Critical
+P0106,Discharge,2026-01-22 09:57:00,Orthopedics,Dr. Sharma,Low
+P0107,Patient Registration,2026-05-03 14:00:00,Surgery,Dr. Sharma,Critical
+P0107,Initial Assessment,2026-05-03 15:15:00,Cardiology,Dr. Mehta,Medium
+P0107,Doctor Consultation,2026-05-03 17:41:00,Radiology,Dr. Patel,High
+P0107,Blood Test,2026-05-03 19:27:00,Orthopedics,Dr. Singh,Medium
+P0107,X-Ray,2026-05-03 22:11:00,Surgery,Dr. Rao,High
+P0107,Diagnosis,2026-05-04 01:25:00,Surgery,Dr. Sharma,Low
+P0107,Prescribe Medication,2026-05-04 02:10:00,Neurology,Dr. Mehta,Critical
+P0107,Follow-up,2026-05-04 02:34:00,Emergency,Dr. Mehta,Medium
+P0107,Follow-up,2026-05-04 04:46:00,Cardiology,Dr. Sharma,Critical
+P0107,Discharge,2026-05-04 05:57:00,Neurology,Dr. Reddy,High
+P0108,Patient Registration,2026-02-02 04:00:00,Neurology,Dr. Patel,High
+P0108,Initial Assessment,2026-02-02 04:41:00,Radiology,Dr. Kumar,Medium
+P0108,Doctor Consultation,2026-02-02 05:14:00,Cardiology,Dr. Kumar,High
+P0108,MRI Scan,2026-02-02 08:39:00,Neurology,Dr. Mehta,Medium
+P0108,Diagnosis,2026-02-02 10:48:00,Neurology,Dr. Sharma,Low
+P0108,Surgery Scheduled,2026-02-02 11:08:00,General Medicine,Dr. Rao,Low
+P0108,Surgery Completed,2026-02-02 12:01:00,Orthopedics,Dr. Reddy,Critical
+P0108,ICU Monitoring,2026-02-02 12:23:00,Emergency,Dr. Kumar,High
+P0108,Ward Transfer,2026-02-02 16:12:00,Emergency,Dr. Mehta,Critical
+P0108,Follow-up,2026-02-02 19:29:00,General Medicine,Dr. Rao,Low
+P0108,Discharge,2026-02-02 20:47:00,Cardiology,Dr. Sharma,Low
+P0109,Patient Registration,2026-05-06 19:00:00,Radiology,Dr. Reddy,Critical
+P0109,Initial Assessment,2026-05-06 22:38:00,Surgery,Dr. Mehta,Medium
+P0109,Doctor Consultation,2026-05-07 01:42:00,Neurology,Dr. Reddy,Low
+P0109,MRI Scan,2026-05-07 04:17:00,Orthopedics,Dr. Sharma,Medium
+P0109,Diagnosis,2026-05-07 06:29:00,Radiology,Dr. Kumar,Medium
+P0109,Surgery Scheduled,2026-05-07 09:29:00,Neurology,Dr. Reddy,Critical
+P0109,Surgery Completed,2026-05-07 12:26:00,Neurology,Dr. Rao,Medium
+P0109,ICU Monitoring,2026-05-07 13:08:00,Emergency,Dr. Reddy,Low
+P0109,Ward Transfer,2026-05-07 15:58:00,Neurology,Dr. Rao,High
+P0109,Follow-up,2026-05-07 18:07:00,Radiology,Dr. Mehta,Medium
+P0109,Discharge,2026-05-07 19:30:00,Radiology,Dr. Kumar,Low
+P0110,Patient Registration,2026-04-08 14:00:00,Surgery,Dr. Kumar,Low
+P0110,Initial Assessment,2026-04-08 17:57:00,Surgery,Dr. Kumar,High
+P0110,Doctor Consultation,2026-04-08 19:09:00,Orthopedics,Dr. Singh,Medium
+P0110,Diagnosis,2026-04-08 22:40:00,Cardiology,Dr. Patel,Low
+P0110,Prescribe Medication,2026-04-09 02:20:00,Surgery,Dr. Reddy,Critical
+P0110,Discharge,2026-04-09 04:18:00,Emergency,Dr. Reddy,Critical
+P0111,Patient Registration,2026-01-25 13:00:00,Orthopedics,Dr. Sharma,High
+P0111,Initial Assessment,2026-01-25 14:41:00,General Medicine,Dr. Rao,Critical
+P0111,Doctor Consultation,2026-01-25 16:34:00,Orthopedics,Dr. Kumar,Medium
+P0111,Diagnosis,2026-01-25 20:09:00,Cardiology,Dr. Mehta,Low
+P0111,Prescribe Medication,2026-01-25 20:33:00,Orthopedics,Dr. Sharma,Low
+P0111,Discharge,2026-01-25 22:00:00,General Medicine,Dr. Sharma,Low
+P0112,Patient Registration,2026-06-23 06:00:00,Radiology,Dr. Kumar,Critical
+P0112,Initial Assessment,2026-06-23 08:08:00,Neurology,Dr. Rao,Low
+P0112,Doctor Consultation,2026-06-23 11:11:00,Orthopedics,Dr. Singh,Medium
+P0112,Blood Test,2026-06-23 12:42:00,Emergency,Dr. Patel,Low
+P0112,X-Ray,2026-06-23 15:12:00,General Medicine,Dr. Mehta,Medium
+P0112,Diagnosis,2026-06-23 17:49:00,Radiology,Dr. Rao,Low
+P0112,Prescribe Medication,2026-06-23 19:28:00,Neurology,Dr. Rao,Medium
+P0112,Follow-up,2026-06-23 20:02:00,General Medicine,Dr. Sharma,Critical
+P0112,Follow-up,2026-06-23 20:51:00,Cardiology,Dr. Singh,Low
+P0112,Discharge,2026-06-23 22:30:00,Neurology,Dr. Kumar,Medium
+P0113,Patient Registration,2026-02-17 04:00:00,Neurology,Dr. Sharma,Medium
+P0113,Initial Assessment,2026-02-17 06:27:00,Radiology,Dr. Singh,High
+P0113,Doctor Consultation,2026-02-17 07:29:00,Radiology,Dr. Reddy,High
+P0113,Blood Test,2026-02-17 10:56:00,Emergency,Dr. Mehta,Low
+P0113,Diagnosis,2026-02-17 12:41:00,Surgery,Dr. Rao,High
+P0113,Prescribe Medication,2026-02-17 15:15:00,Emergency,Dr. Patel,Low
+P0113,Follow-up,2026-02-17 17:42:00,Cardiology,Dr. Singh,High
+P0113,Discharge,2026-02-17 18:16:00,Cardiology,Dr. Mehta,Medium
+P0114,Patient Registration,2026-03-29 09:00:00,Surgery,Dr. Sharma,Low
+P0114,Initial Assessment,2026-03-29 10:18:00,Neurology,Dr. Singh,Low
+P0114,Doctor Consultation,2026-03-29 10:49:00,Surgery,Dr. Mehta,Low
+P0114,X-Ray,2026-03-29 12:11:00,Emergency,Dr. Rao,High
+P0114,Diagnosis,2026-03-29 14:09:00,General Medicine,Dr. Reddy,Low
+P0114,Prescribe Medication,2026-03-29 16:50:00,Surgery,Dr. Kumar,Critical
+P0114,Discharge,2026-03-29 18:07:00,Radiology,Dr. Reddy,Critical
+P0115,Patient Registration,2026-04-03 22:00:00,Surgery,Dr. Sharma,High
+P0115,Initial Assessment,2026-04-03 22:50:00,Orthopedics,Dr. Kumar,Low
+P0115,Doctor Consultation,2026-04-03 23:55:00,General Medicine,Dr. Mehta,Low
+P0115,MRI Scan,2026-04-04 01:57:00,Emergency,Dr. Rao,High
+P0115,Diagnosis,2026-04-04 05:35:00,Surgery,Dr. Patel,High
+P0115,Surgery Scheduled,2026-04-04 06:17:00,Orthopedics,Dr. Rao,Low
+P0115,Surgery Completed,2026-04-04 08:11:00,General Medicine,Dr. Patel,High
+P0115,ICU Monitoring,2026-04-04 11:40:00,Orthopedics,Dr. Reddy,Critical
+P0115,Ward Transfer,2026-04-04 13:34:00,Orthopedics,Dr. Rao,Medium
+P0115,Follow-up,2026-04-04 17:01:00,Orthopedics,Dr. Mehta,Medium
+P0115,Discharge,2026-04-04 17:59:00,Emergency,Dr. Rao,Low
+P0116,Patient Registration,2026-04-29 13:00:00,Neurology,Dr. Mehta,Low
+P0116,Initial Assessment,2026-04-29 14:45:00,Emergency,Dr. Mehta,Critical
+P0116,Doctor Consultation,2026-04-29 18:42:00,Neurology,Dr. Kumar,High
+P0116,Diagnosis,2026-04-29 19:28:00,General Medicine,Dr. Singh,Medium
+P0116,Prescribe Medication,2026-04-29 21:35:00,Cardiology,Dr. Sharma,Medium
+P0116,Discharge,2026-04-30 00:57:00,Radiology,Dr. Sharma,Low
+P0117,Patient Registration,2026-05-22 07:00:00,Neurology,Dr. Patel,Critical
+P0117,Initial Assessment,2026-05-22 10:31:00,Emergency,Dr. Singh,Low
+P0117,Doctor Consultation,2026-05-22 13:00:00,General Medicine,Dr. Kumar,Critical
+P0117,Diagnosis,2026-05-22 13:39:00,Orthopedics,Dr. Singh,Low
+P0117,Prescribe Medication,2026-05-22 15:50:00,Neurology,Dr. Reddy,Medium
+P0117,Discharge,2026-05-22 17:24:00,Radiology,Dr. Mehta,High
+P0118,Patient Registration,2026-04-22 16:00:00,Radiology,Dr. Rao,High
+P0118,Initial Assessment,2026-04-22 17:19:00,Emergency,Dr. Reddy,Medium
+P0118,Doctor Consultation,2026-04-22 20:58:00,Surgery,Dr. Singh,Low
+P0118,Blood Test,2026-04-22 21:57:00,Emergency,Dr. Reddy,Critical
+P0118,X-Ray,2026-04-23 00:16:00,Radiology,Dr. Rao,Low
+P0118,Diagnosis,2026-04-23 02:53:00,Radiology,Dr. Mehta,Medium
+P0118,Prescribe Medication,2026-04-23 05:08:00,Radiology,Dr. Rao,High
+P0118,Follow-up,2026-04-23 09:06:00,Emergency,Dr. Sharma,Medium
+P0118,Follow-up,2026-04-23 12:52:00,Neurology,Dr. Patel,Low
+P0118,Discharge,2026-04-23 14:07:00,Surgery,Dr. Mehta,High
+P0119,Patient Registration,2026-03-27 01:00:00,Radiology,Dr. Rao,Low
+P0119,Initial Assessment,2026-03-27 04:13:00,Radiology,Dr. Patel,Medium
+P0119,Doctor Consultation,2026-03-27 04:40:00,Cardiology,Dr. Mehta,Critical
+P0119,Blood Test,2026-03-27 07:22:00,Neurology,Dr. Singh,Medium
+P0119,Diagnosis,2026-03-27 08:06:00,Cardiology,Dr. Sharma,Medium
+P0119,Prescribe Medication,2026-03-27 08:57:00,Emergency,Dr. Sharma,Medium
+P0119,Follow-up,2026-03-27 09:50:00,General Medicine,Dr. Mehta,Critical
+P0119,Discharge,2026-03-27 11:45:00,Neurology,Dr. Kumar,Low
+P0120,Patient Registration,2026-03-30 16:00:00,Surgery,Dr. Sharma,Low
+P0120,Initial Assessment,2026-03-30 16:36:00,General Medicine,Dr. Kumar,Critical
+P0120,Doctor Consultation,2026-03-30 20:23:00,General Medicine,Dr. Sharma,High
+P0120,Diagnosis,2026-03-30 21:14:00,Emergency,Dr. Rao,Low
+P0120,Prescribe Medication,2026-03-30 22:17:00,Orthopedics,Dr. Rao,Critical
+P0120,Discharge,2026-03-31 00:44:00,Emergency,Dr. Rao,Critical
+P0121,Patient Registration,2026-03-15 14:00:00,General Medicine,Dr. Patel,High
+P0121,Initial Assessment,2026-03-15 16:14:00,General Medicine,Dr. Sharma,Medium
+P0121,Doctor Consultation,2026-03-15 19:19:00,Radiology,Dr. Rao,Critical
+P0121,MRI Scan,2026-03-15 21:59:00,Cardiology,Dr. Sharma,Low
+P0121,Diagnosis,2026-03-15 23:30:00,Cardiology,Dr. Reddy,Critical
+P0121,Surgery Scheduled,2026-03-16 00:41:00,Neurology,Dr. Mehta,Medium
+P0121,Surgery Completed,2026-03-16 03:42:00,Surgery,Dr. Singh,Low
+P0121,ICU Monitoring,2026-03-16 05:39:00,Surgery,Dr. Kumar,High
+P0121,Ward Transfer,2026-03-16 08:01:00,Orthopedics,Dr. Mehta,Critical
+P0121,Follow-up,2026-03-16 09:49:00,Orthopedics,Dr. Singh,High
+P0121,Discharge,2026-03-16 11:48:00,Radiology,Dr. Reddy,Low
+P0122,Patient Registration,2026-03-17 02:00:00,Emergency,Dr. Mehta,High
+P0122,Initial Assessment,2026-03-17 02:34:00,Surgery,Dr. Rao,High
+P0122,Doctor Consultation,2026-03-17 06:10:00,Orthopedics,Dr. Reddy,Medium
+P0122,Diagnosis,2026-03-17 06:55:00,General Medicine,Dr. Kumar,Medium
+P0122,Prescribe Medication,2026-03-17 08:23:00,Orthopedics,Dr. Mehta,Low
+P0122,Discharge,2026-03-17 11:58:00,General Medicine,Dr. Singh,Critical
+P0123,Patient Registration,2026-03-02 10:00:00,General Medicine,Dr. Singh,High
+P0123,Initial Assessment,2026-03-02 13:46:00,Neurology,Dr. Kumar,High
+P0123,Doctor Consultation,2026-03-02 16:37:00,Emergency,Dr. Kumar,High
+P0123,X-Ray,2026-03-02 19:22:00,Orthopedics,Dr. Reddy,Medium
+P0123,Diagnosis,2026-03-02 23:16:00,Surgery,Dr. Rao,High
+P0123,Prescribe Medication,2026-03-03 00:20:00,Cardiology,Dr. Sharma,Low
+P0123,Discharge,2026-03-03 00:54:00,General Medicine,Dr. Singh,Medium
+P0124,Patient Registration,2026-06-13 11:00:00,Emergency,Dr. Patel,Medium
+P0124,Initial Assessment,2026-06-13 14:46:00,General Medicine,Dr. Patel,Medium
+P0124,Doctor Consultation,2026-06-13 18:31:00,Surgery,Dr. Mehta,High

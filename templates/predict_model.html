@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Predict · {{ model_meta.name or model_id }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Model Sandbox · Independent Inference</p>
+    <h1>Predict with Trained Model</h1>
+    <p>This page uses only the selected model artifacts — not the original project predictor.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    {% if model_error %}
+    <div class="error-card">{{ model_error }}</div>
+    <a href="{{ url_for('trainer.model_manager_page') }}" class="btn btn-secondary" style="margin-top:1rem;">Back to Model Manager</a>
+    {% else %}
+
+    <div class="glass-card model-header-card">
+      <div class="model-header-grid">
+        <div><span>Model Name</span><strong>{{ model_meta.name }}</strong></div>
+        <div><span>Model Type</span><strong>{{ model_meta.model_type }}</strong></div>
+        <div><span>Dataset</span><strong>{{ model_meta.dataset }}</strong></div>
+        <div><span>Training Date</span><strong>{{ model_meta.created_at }}</strong></div>
+        <div><span>Accuracy</span><strong>{{ metrics.accuracy if metrics.accuracy is not none else '—' }}{% if metrics.accuracy is not none %}%{% endif %}</strong></div>
+        <div><span>Precision</span><strong>{{ metrics.precision if metrics.precision is not none else '—' }}{% if metrics.precision is not none %}%{% endif %}</strong></div>
+        <div><span>Recall</span><strong>{{ metrics.recall if metrics.recall is not none else '—' }}{% if metrics.recall is not none %}%{% endif %}</strong></div>
+        <div><span>F1 Score</span><strong>{{ metrics.f1 if metrics.f1 is not none else '—' }}{% if metrics.f1 is not none %}%{% endif %}</strong></div>
+        <div><span>Status</span><strong class="status-pill ready">Ready</strong></div>
+      </div>
+    </div>
+
+    <div class="predict-grid" style="margin-top:1.25rem;">
+      <div class="glass-card predict-card">
+        <h3>Select Previous Events</h3>
+        <p class="card-hint">Search and add activities from this model’s training vocabulary. Reorder freely (max {{ max_length }}).</p>
+
+        <div class="form-group">
+          <label for="activity-search">Search activities</label>
+          <input id="activity-search" class="text-input" type="search" placeholder="Type to filter…" autocomplete="off" />
+        </div>
+
+        <div class="activity-picker" id="activity-picker">
+          {% for activity in activities %}
+          <button type="button" class="activity-chip" data-activity="{{ activity }}">{{ activity }}</button>
+          {% endfor %}
+        </div>
+
+        <div class="sequence-panel" style="margin-top:1rem;">
+          <div class="sequence-header">
+            <span>Previous Workflow Sequence</span>
+            <span id="seq-count" class="badge">0 / {{ max_length }}</span>
+          </div>
+          <ol id="sequence-list" class="sequence-list">
+            <li class="sequence-empty">No activities selected yet.</li>
+          </ol>
+        </div>
+
+        <div class="btn-row predict-actions">
+          <button type="button" id="btn-predict-next" class="btn btn-primary" disabled>
+            <span class="btn-label">Predict Next Event</span>
+            <span class="btn-spinner" hidden></span>
+          </button>
+          <button type="button" id="btn-clear-sel" class="btn btn-ghost">Clear Selection</button>
+        </div>
+      </div>
+
+      <div class="glass-card result-card" id="pm-result-card">
+        <h3>Prediction Result</h3>
+        <div id="pm-placeholder" class="result-placeholder">
+          <div class="placeholder-icon" aria-hidden="true"></div>
+          <p>Predicted next event will appear here.</p>
+        </div>
+        <div id="pm-result" hidden>
+          <p class="result-label">Predicted Next Event</p>
+          <p id="pm-prediction" class="pred-activity"></p>
+          <div class="confidence-block">
+            <div class="confidence-meta">
+              <span>Confidence Score</span>
+              <span id="pm-confidence">0%</span>
+            </div>
+            <div class="progress-track"><div id="pm-bar" class="progress-bar" style="width:0%"></div></div>
+          </div>
+          <p class="pred-meta">Prediction Time: <strong id="pm-time">—</strong></p>
+
+          <h4 style="margin:1.2rem 0 0.6rem;">Top 5 Predictions</h4>
+          <div id="pm-top5" class="top5-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="charts-grid" style="margin-top:1.25rem;" id="pm-viz" hidden>
+      <article class="glass-card chart-card">
+        <h3>Confidence Bar Chart (Top 5)</h3>
+        <div class="prob-bars" id="pm-top-bars"></div>
+      </article>
+      <article class="glass-card chart-card">
+        <h3>Probability Distribution</h3>
+        <p class="card-hint">All classes from this model’s encoder. Predicted class is highlighted.</p>
+        <div class="prob-bars dense" id="pm-dist-bars"></div>
+      </article>
+    </div>
+
+    <div class="btn-row" style="margin-top:1.25rem;">
+      <button type="button" id="btn-predict-again" class="btn btn-secondary">Predict Again</button>
+      <button type="button" id="btn-clear-sel-2" class="btn btn-ghost">Clear Selection</button>
+      <a href="{{ url_for('trainer.model_manager_page') }}" class="btn btn-ghost">Back to Model Manager</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="application/json" id="pm-config">{"modelId": {{ model_id|tojson }}, "maxLength": {{ max_length|tojson }}, "activities": {{ activities|tojson }}}</script>
+<script src="{{ url_for('static', filename='predict_model.js') }}"></script>
+{% endblock %}

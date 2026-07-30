@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Software Behavior Prediction{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body class="fx-site {% block body_class %}{% endblock %}">
+  <div class="fx-backdrop" aria-hidden="true">
+    <div class="fx-grid"></div>
+    <div class="fx-orb fx-orb-a"></div>
+    <div class="fx-orb fx-orb-b"></div>
+    <div class="fx-orb fx-orb-c"></div>
+    <div class="fx-scan"></div>
+  </div>
+  <div id="fx-cursor" class="fx-cursor" aria-hidden="true"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Software Behavior Prediction</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="{{ url_for('home') }}" class="{% if active_page == 'home' %}active{% endif %}">Home</a>
+        <a href="{{ url_for('predict_page') }}" class="{% if active_page == 'predict' %}active{% endif %}">Predict</a>
+        <a href="{{ url_for('about') }}" class="{% if active_page == 'about' %}active{% endif %}">About</a>
+        <a href="{{ url_for('results') }}" class="{% if active_page == 'results' %}active{% endif %}">Results</a>
+        <a href="{{ url_for('model_info') }}" class="{% if active_page == 'model' %}active{% endif %}">Model Information</a>
+        <a href="{{ url_for('trainer.train_model_page') }}" class="{% if active_page == 'train' %}active{% endif %}">AI Model Trainer</a>
+        <a href="{{ url_for('trainer.model_manager_page') }}" class="{% if active_page == 'models' %}active{% endif %}">Model Manager</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Software Behavior Prediction Using Machine Learning</strong>
+        <p>Batch 5 Internship project · Predictive Modeling with LSTM</p>
+      </div>
+      <div class="footer-meta">
+        <p>Developer: Your Name</p>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

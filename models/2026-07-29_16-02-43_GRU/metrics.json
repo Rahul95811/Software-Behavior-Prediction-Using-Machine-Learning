@@ -1,0 +1,13 @@
+{
+  "model_type": "GRU",
+  "accuracy": 79.55,
+  "precision": 75.12,
+  "recall": 79.55,
+  "f1": 75.8,
+  "val_loss": 0.6019,
+  "train_time": 17.37,
+  "train_time_label": "17s",
+  "prediction_time": 2.0523,
+  "params": 26894,
+  "dataset": "hospital_workflow_1000_rows.csv"
+}

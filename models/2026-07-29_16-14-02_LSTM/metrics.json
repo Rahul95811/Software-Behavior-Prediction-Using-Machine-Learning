@@ -1,0 +1,16 @@
+{
+  "model_type": "LSTM",
+  "accuracy": 84.86,
+  "precision": 84.96,
+  "recall": 84.86,
+  "f1": 82.15,
+  "val_loss": 0.3865,
+  "train_time": 1536.82,
+  "train_time_label": "25m 36s",
+  "prediction_time": 29.6947,
+  "params": 36248,
+  "dataset": "BPI2012.csv",
+  "max_length": 50,
+  "n_classes": 24,
+  "n_sequences": 249113
+}

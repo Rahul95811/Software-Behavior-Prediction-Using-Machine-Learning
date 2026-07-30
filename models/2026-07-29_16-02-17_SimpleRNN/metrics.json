@@ -1,0 +1,13 @@
+{
+  "model_type": "Simple RNN",
+  "accuracy": 82.39,
+  "precision": 79.07,
+  "recall": 82.39,
+  "f1": 79.51,
+  "val_loss": 0.4816,
+  "train_time": 13.6,
+  "train_time_label": "13s",
+  "prediction_time": 1.4856,
+  "params": 10190,
+  "dataset": "hospital_workflow_1000_rows.csv"
+}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Results · Software Behavior Prediction{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Evaluation Dashboard</p>
+    <h1>Training Results</h1>
+    <p>Performance metrics, learning curves, and confusion matrix from the LSTM model.</p>
+    <div class="hero-actions" style="margin-top: 1.35rem;">
+      <a href="{{ url_for('download_report') }}" class="btn btn-primary btn-lg" download="Project_Report.pdf">
+        Download Project Report (PDF)
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="results-grid">
+      <article class="glass-card metric-card card-3d" style="--i:0">
+        <span class="metric-value">~85%</span>
+        <span class="metric-label">Training Accuracy</span>
+      </article>
+      <article class="glass-card metric-card card-3d" style="--i:1">
+        <span class="metric-value">{{ stats.test_accuracy }}%</span>
+        <span class="metric-label">Testing Accuracy</span>
+      </article>
+      <article class="glass-card metric-card card-3d" style="--i:2">
+        <span class="metric-value">Low</span>
+        <span class="metric-label">Loss (Converged)</span>
+      </article>
+      <article class="glass-card metric-card card-3d" style="--i:3">
+        <span class="metric-value">LSTM</span>
+        <span class="metric-label">Model Type</span>
+      </article>
+    </div>
+
+    <div class="charts-grid perspective-stage">
+      <article class="glass-card chart-card card-3d tilt-track" style="--i:0">
+        <div class="card-3d-inner">
+          <h3>Accuracy Graph</h3>
+          <p class="card-hint">Training vs validation accuracy over epochs.</p>
+          <div class="chart-frame">
+            <img class="chart-img" src="{{ url_for('static', filename='images/accuracy_graph.png') }}" alt="Training vs Validation Accuracy graph" />
+          </div>
+        </div>
+      </article>
+      <article class="glass-card chart-card card-3d tilt-track" style="--i:1">
+        <div class="card-3d-inner">
+          <h3>Loss Graph</h3>
+          <p class="card-hint">Training vs validation loss over epochs.</p>
+          <div class="chart-frame">
+            <img class="chart-img" src="{{ url_for('static', filename='images/loss_graph.png') }}" alt="Training vs Validation Loss graph" />
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="glass-card chart-card card-3d tilt-track confusion-3d" style="--i:2">
+      <div class="card-3d-inner">
+        <h3>Confusion Matrix</h3>
+        <p class="card-hint">
+          Confusion matrix from model evaluation on the hold-out test set
+          (test accuracy: {{ stats.test_accuracy }}%).
+        </p>
+        <div class="chart-frame chart-frame-lg">
+          <img class="chart-img chart-img-lg" src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion matrix of LSTM predictions" />
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

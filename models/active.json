@@ -1,0 +1,10 @@
+{
+  "id": "original_lstm",
+  "path": "C:\\Rahul\\Rahul\\Predictive Modeling\\Dataset belonging to the help desk log of an Italian Company_1_all\\project",
+  "model_type": "LSTM",
+  "name": "Project LSTM (Default)",
+  "accuracy": 79.07,
+  "dataset": "Help Desk Event Log",
+  "created_at": "project-default",
+  "is_original": true
+}

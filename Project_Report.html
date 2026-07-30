@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Software Behavior Prediction — Project Report</title>
+  <style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+}
+:root {
+  --text: #0f172a;
+  --muted: #475569;
+  --blue: #1d4ed8;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 11pt;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 8px 40px;
+}
+h1, h2, h3, h4 {
+  font-family: "Segoe UI Semibold", "Calibri", Arial, sans-serif;
+  color: #0f172a;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 22pt;
+  border-bottom: 3px solid var(--blue);
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+h2 {
+  font-size: 15pt;
+  margin-top: 1.6em;
+  color: #1e3a8a;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+h3 { font-size: 12.5pt; margin-top: 1.2em; color: #1e40af; }
+h4 { font-size: 11.5pt; margin-top: 1em; }
+p, li { orphans: 3; widows: 3; }
+p { margin: 0.55em 0; }
+ul, ol { margin: 0.4em 0 0.8em 1.2em; }
+blockquote {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  background: #f8fafc;
+  border-left: 4px solid var(--blue);
+  color: var(--muted);
+}
+code, pre {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9.5pt;
+}
+code {
+  background: #f1f5f9;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  page-break-inside: avoid;
+}
+pre code { background: transparent; color: inherit; padding: 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9em 0 1.1em;
+  font-size: 10pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #cbd5e1;
+  padding: 7px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #1d4ed8;
+  color: white;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 10px auto 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  page-break-inside: avoid;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.6em 0;
+}
+strong { color: #0f172a; }
+a { color: #1d4ed8; text-decoration: none; }
+.cover-meta {
+  color: var(--muted);
+  font-size: 11pt;
+  margin-bottom: 1.5em;
+}
+.figure-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 9.5pt;
+  margin-top: 0;
+  margin-bottom: 1.2em;
+}
+</style>
+</head>
+<body>
+<h1 id="software-behavior-prediction-using-machine-learning">Software Behavior Prediction Using Machine Learning</h1>
+<p><strong>Batch 5 Internship Project</strong><br />
+<strong>Domain:</strong> Predictive Modeling · Deep Learning · Process Mining<br />
+<strong>Tech Stack:</strong> Python, Flask, TensorFlow / Keras, HTML, CSS, JavaScript  </p>
+<hr />
+<h2 id="abstract">Abstract</h2>
+<p>Software support systems generate long streams of events as tickets move from creation to closure. If we can predict the <em>next</em> activity in that path, supervisors get a clearer picture of workload, bottlenecks, and likely outcomes. This project builds an end-to-end system that learns those patterns from a real Help Desk Event Log using a Long Short-Term Memory (LSTM) network, then exposes the trained model through a clean Flask web application. Users build a short history of previous activities and receive the most probable next activity with a confidence score. On evaluation, the model reaches about <strong>79% overall accuracy</strong>, with strong performance on frequent workflow steps such as <em>Closed</em>, <em>Resolve ticket</em>, and <em>Take in charge ticket</em>.</p>
+<hr />
+<h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-background">1.1 Background</h3>
+<p>Modern IT organizations run on ticketing tools. Every time an agent assigns seriousness, takes a ticket in charge, waits for a customer, or closes a case, the system records an event. Over months and years, those events form a rich history of how work actually flows—not how a process manual says it <em>should</em> flow.</p>
+<p>Process mining and predictive monitoring grew out of exactly this observation. Instead of only drawing static process maps, researchers started asking forward-looking questions:</p>
+<ul>
+<li>What is the most likely next step?</li>
+<li>How long will this case take?</li>
+<li>Will this ticket escalate?</li>
+</ul>
+<p>This project focuses on the first question: <strong>next activity prediction</strong>.</p>
+<h3 id="12-motivation">1.2 Motivation</h3>
+<p>For a help desk, even a reasonably accurate next-step prediction is useful. It can:</p>
+<ul>
+<li>Help team leads anticipate which queues will get busy</li>
+<li>Support junior agents with “what usually happens next” guidance</li>
+<li>Feed dashboards that highlight unusual paths early</li>
+<li>Demonstrate how deep learning can sit on top of operational logs, not only academic benchmarks</li>
+</ul>
+<p>The dataset used here comes from a real Italian company’s help desk log. That matters. Synthetic toy sequences are easy to overfit; real logs are messy, imbalanced, and full of rare activities—exactly the conditions a practical model must survive.</p>
+<h3 id="13-problem-statement">1.3 Problem Statement</h3>
+<p>Given a sequence of past activities for a ticket (case), predict the <strong>next activity</strong> from a fixed vocabulary of workflow labels.</p>
+<p>Formally, if a case has activities<br />
+( a_1, a_2, \ldots, a_t ),<br />
+the model estimates  </p>
+<p>[
+\hat{a}<em>{t+1} = \arg\max</em>{a \in A} P(a \mid a_1, a_2, \ldots, a_t)
+]</p>
+<p>where ( A ) is the set of known activities (14 labels in this project).</p>
+<h3 id="14-objectives">1.4 Objectives</h3>
+<ol>
+<li>Understand and describe the Help Desk Event Log dataset.</li>
+<li>Perform exploratory analysis of activities, cases, and imbalance.</li>
+<li>Convert case histories into supervised next-activity sequences.</li>
+<li>Train / use an LSTM classifier for sequence prediction.</li>
+<li>Evaluate with accuracy, confusion matrix, and classification report.</li>
+<li>Deploy a production-style Flask website for interactive prediction and result visualization.</li>
+</ol>
+<h3 id="15-scope">1.5 Scope</h3>
+<p><strong>In scope</strong></p>
+<ul>
+<li>Next activity prediction from activity sequences only</li>
+<li>Web UI for sequence building, prediction, results, and model information</li>
+<li>Offline evaluation artifacts (graphs, confusion matrix, report)</li>
+</ul>
+<p><strong>Out of scope</strong></p>
+<ul>
+<li>Remaining-time prediction</li>
+<li>Resource / agent recommendation</li>
+<li>Online retraining inside the web app</li>
+<li>Multi-attribute sequence models (product, seriousness, etc. as extra inputs)</li>
+</ul>
+<h3 id="16-organization-of-the-report">1.6 Organization of the Report</h3>
+<p>The remaining chapters cover literature, dataset, EDA, methodology, architecture, model development, results, conclusion, and future work. Diagrams and website screenshots are included wherever they help the reader follow the story.</p>
+<hr />
+<h2 id="2-literature-survey">2. Literature Survey</h2>
+<h3 id="21-process-mining-and-predictive-monitoring">2.1 Process Mining and Predictive Monitoring</h3>
+<p>Process mining sits between data mining and business process management. Foundational work by van der Aalst and others showed that event logs can discover process models, check conformance, and enhance models with performance insights. Predictive process monitoring extends this by forecasting future behavior of running cases—next event, outcome, or remaining time.</p>
+<p>Survey papers in this area repeatedly note that sequence models outperform flat classifiers when order matters. A ticket that goes <em>Assign seriousness → Wait</em> is not the same as one that goes <em>Assign seriousness → Take in charge ticket</em>, even if both share the same activities in a bag-of-words sense.</p>
+<h3 id="22-classical-approaches">2.2 Classical Approaches</h3>
+<p>Earlier predictive monitoring used:</p>
+<ul>
+<li><strong>Transition systems / Markov chains</strong> — simple and interpretable, but weak with long memory</li>
+<li><strong>Sequence databases + classifiers</strong> (RF, SVM) on engineered prefixes</li>
+<li><strong>Hidden Markov Models</strong> — probabilistic, but limited representation power for complex logs</li>
+</ul>
+<p>These methods work on smaller logs, yet they struggle when activity vocabularies grow and paths become diverse.</p>
+<h3 id="23-deep-learning-for-next-event-prediction">2.3 Deep Learning for Next-Event Prediction</h3>
+<p>Recurrent Neural Networks, especially <strong>LSTM</strong> and <strong>GRU</strong>, became popular for next-event prediction because they keep a memory cell across time steps. Tax et al. and related process-mining deep learning studies showed competitive results for next activity and suffix prediction on public logs (Helpdesk, BPI Challenge logs, and others).</p>
+<p>Why LSTM fits this problem:</p>
+<ul>
+<li>Ticket workflows are ordered</li>
+<li>Relevant context may sit several steps earlier</li>
+<li>Padding + embedding turns categorical activities into learnable vectors</li>
+<li>Softmax over activities gives calibrated class probabilities useful for confidence display</li>
+</ul>
+<h3 id="24-web-deployment-of-ml-models">2.4 Web Deployment of ML Models</h3>
+<p>Publishing a notebook accuracy score is not the same as delivering a usable system. Industry and academic demos increasingly wrap models with REST APIs (Flask / FastAPI) and dashboards. That packaging step forces clear contracts: how input is encoded, how padding works, and how errors are returned—details that matter when someone else runs the project during evaluation.</p>
+<h3 id="25-gap-addressed-by-this-project">2.5 Gap Addressed by This Project</h3>
+<p>Many student projects stop at model training. This work closes the loop:</p>
+<p><strong>raw log → sequences → LSTM → metrics → interactive website</strong></p>
+<p>The website does not retrain the model; it loads <code>lstm_model.keras</code>, <code>encoder.pkl</code>, and <code>max_length.pkl</code> once at startup and serves predictions immediately.</p>
+<hr />
+<h2 id="3-dataset-description">3. Dataset Description</h2>
+<h3 id="31-source">3.1 Source</h3>
+<p><strong>Dataset name:</strong> Help Desk Event Log belonging to an Italian Company<br />
+<strong>Primary file used:</strong> <code>final.csv</code><br />
+<strong>Domain:</strong> IT / software support ticket lifecycle  </p>
+<p>This is a publicly discussed process mining log: each row is an event belonging to a case (ticket).</p>
+<h3 id="32-size-and-basic-stats">3.2 Size and Basic Stats</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total events</td>
+<td>21,348</td>
+</tr>
+<tr>
+<td>Total cases (tickets)</td>
+<td>4,580</td>
+</tr>
+<tr>
+<td>Distinct activities</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Approximate time span</td>
+<td>Jan 2010 – Jan 2014</td>
+</tr>
+<tr>
+<td>Next-activity sequences built</td>
+<td>~16,768</td>
+</tr>
+<tr>
+<td>Max sequence length used</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-attributes">3.3 Attributes</h3>
+<p>The CSV contains multiple columns. The prediction pipeline mainly uses <strong>Case ID</strong> and <strong>Activity</strong>. Other fields provide useful context for EDA and business understanding:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case ID</td>
+<td>Groups events into one ticket lifecycle</td>
+</tr>
+<tr>
+<td>Activity</td>
+<td>Workflow step name (model target / input)</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>Who performed the step</td>
+</tr>
+<tr>
+<td>Complete Timestamp</td>
+<td>When the activity finished</td>
+</tr>
+<tr>
+<td>Variant / Variant index</td>
+<td>Path variant metadata</td>
+</tr>
+<tr>
+<td>seriousness, seriousness_2</td>
+<td>Ticket severity related fields</td>
+</tr>
+<tr>
+<td>customer, product</td>
+<td>Business context</td>
+</tr>
+<tr>
+<td>responsible_section, support_section, workgroup</td>
+<td>Organizational units</td>
+</tr>
+<tr>
+<td>service_level, service_type</td>
+<td>Service classification</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-activity-vocabulary">3.4 Activity Vocabulary</h3>
+<p>The trained <code>LabelEncoder</code> knows these 14 activities:</p>
+<ol>
+<li>Assign seriousness  </li>
+<li>Closed  </li>
+<li>Create SW anomaly  </li>
+<li>DUPLICATE  </li>
+<li>INVALID  </li>
+<li>Insert ticket  </li>
+<li>RESOLVED  </li>
+<li>Require upgrade  </li>
+<li>Resolve SW anomaly  </li>
+<li>Resolve ticket  </li>
+<li>Schedule intervention  </li>
+<li>Take in charge ticket  </li>
+<li>VERIFIED  </li>
+<li>Wait  </li>
+</ol>
+<h3 id="35-how-sequences-are-formed">3.5 How Sequences Are Formed</h3>
+<p>For each Case ID, events are ordered in time. If a case has activities  </p>
+<p><code>[A, B, C, D]</code>,  </p>
+<p>training pairs become:</p>
+<ul>
+<li><code>[A] → B</code></li>
+<li><code>[A, B] → C</code></li>
+<li><code>[A, B, C] → D</code></li>
+</ul>
+<p>Each prefix is encoded to integers and padded to length 14. That produces a supervised classification dataset suitable for LSTM training and evaluation.</p>
+<h3 id="36-class-imbalance-important-reality-check">3.6 Class Imbalance (Important Reality Check)</h3>
+<p>Real help desk logs are heavily skewed. A few activities dominate:</p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Approx. count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Take in charge ticket</td>
+<td>5,060</td>
+</tr>
+<tr>
+<td>Resolve ticket</td>
+<td>4,983</td>
+</tr>
+<tr>
+<td>Assign seriousness</td>
+<td>4,938</td>
+</tr>
+<tr>
+<td>Closed</td>
+<td>4,574</td>
+</tr>
+<tr>
+<td>Wait</td>
+<td>1,463</td>
+</tr>
+<tr>
+<td>Require upgrade</td>
+<td>119</td>
+</tr>
+<tr>
+<td>Insert ticket</td>
+<td>118</td>
+</tr>
+<tr>
+<td>Create SW anomaly</td>
+<td>67</td>
+</tr>
+</tbody>
+</table>
+<p>Rare labels such as <em>DUPLICATE</em>, <em>INVALID</em>, or <em>VERIFIED</em> appear far less often. This imbalance later explains why overall accuracy can look good while macro-average F1 stays low.</p>
+<hr />
+<h2 id="4-exploratory-data-analysis">4. Exploratory Data Analysis</h2>
+<h3 id="41-goals-of-eda">4.1 Goals of EDA</h3>
+<p>Before trusting any neural network, we need a feel for the log:</p>
+<ul>
+<li>Which steps are common?</li>
+<li>How long are cases?</li>
+<li>Are there noisy or duplicate-looking transitions?</li>
+<li>Is the prediction problem even learnable from activity order alone?</li>
+</ul>
+<h3 id="42-activity-frequency-distribution">4.2 Activity Frequency Distribution</h3>
+<p>The activity distribution plot (included in the website About / Model pages) shows a classic long-tail shape. Four activities account for most of the mass. That means a naive baseline that always predicts a frequent class can already look “okay,” so beating that baseline with sequence context is the real win.</p>
+<p><img alt="Activity Distribution" src="file:///C:/Rahul/Rahul/Predictive%20Modeling/Dataset%20belonging%20to%20the%20help%20desk%20log%20of%20an%20Italian%20Company_1_all/project/static/images/activity_distribution.png" /></p>
+<p><strong>Figure 4.1:</strong> Activity frequency distribution in the Help Desk Event Log.</p>
+<h3 id="43-case-level-observations">4.3 Case-Level Observations</h3>
+<ul>
+<li>Many tickets follow short, repetitive happy paths (assign → take in charge → resolve → closed).</li>
+<li>Some tickets loop (multiple <em>Take in charge ticket</em> events, waiting periods, upgrades).</li>
+<li>Extremely rare activities contribute little training signal; the model often cannot reliably predict them.</li>
+</ul>
+<h3 id="44-implications-for-modeling">4.4 Implications for Modeling</h3>
+<p>EDA pushed three design choices:</p>
+<ol>
+<li><strong>Use sequences, not single events</strong> — order carries meaning.  </li>
+<li><strong>Pad / truncate to a fixed length (14)</strong> — needed for batching neural nets.  </li>
+<li><strong>Report both accuracy and per-class metrics</strong> — accuracy alone hides rare-class failure.</li>
+</ol>
+<hr />
+<h2 id="5-methodology">5. Methodology</h2>
+<h3 id="51-overall-approach">5.1 Overall Approach</h3>
+<p>The methodology follows a standard applied ML lifecycle adapted to event logs:</p>
+<ol>
+<li>Collect / load the event log  </li>
+<li>Clean and validate activity labels  </li>
+<li>Encode activities  </li>
+<li>Build prefix → next-activity samples  </li>
+<li>Pad sequences  </li>
+<li>Train or load LSTM classifier  </li>
+<li>Evaluate on a hold-out split  </li>
+<li>Deploy inference through Flask  </li>
+</ol>
+<h3 id="52-preprocessing-steps">5.2 Preprocessing Steps</h3>
+<ol>
+<li><strong>Load CSV</strong> and keep rows with valid Case ID and Activity.  </li>
+<li><strong>Filter</strong> activities to those present in the encoder vocabulary.  </li>
+<li><strong>Sort</strong> events within each case by timestamp (when available).  </li>
+<li><strong>Encode</strong> activity strings to integers with <code>LabelEncoder</code>.  </li>
+<li><strong>Generate</strong> supervised pairs from prefixes.  </li>
+<li><strong>Pad</strong> with pre-padding to <code>max_length = 14</code>.  </li>
+<li><strong>Split</strong> into train and test sets for evaluation.</li>
+</ol>
+<h3 id="53-why-pre-padding">5.3 Why Pre-padding?</h3>
+<p>Pre-padding places real activities toward the end of the vector. For many RNN setups this helps the network “see” recent context closer to the final hidden state used for classification. Truncation also keeps only the most recent 14 steps when histories are longer.</p>
+<h3 id="54-inference-methodology-website">5.4 Inference Methodology (Website)</h3>
+<p>At prediction time the app:</p>
+<ol>
+<li>Accepts a user-built list of previous activities  </li>
+<li>Validates names against <code>encoder.classes_</code>  </li>
+<li>Transforms to integers  </li>
+<li>Pads to length 14  </li>
+<li>Runs <code>model.predict</code>  </li>
+<li>Takes <code>argmax</code> of softmax probabilities  </li>
+<li>Inverse-transforms the class id back to an activity name  </li>
+<li>Returns prediction + confidence (%)</li>
+</ol>
+<p>This is intentionally the same mathematical path used during evaluation—so demo behavior matches report metrics as closely as possible.</p>
+<h3 id="55-project-workflow-diagram">5.5 Project Workflow Diagram</h3>
+<p><img alt="Workflow Diagram" src="file:///C:/Rahul/Rahul/Predictive%20Modeling/Dataset%20belonging%20to%20the%20help%20desk%20log%20of%20an%20Italian%20Company_1_all/project/static/images/workflow_diagram.png" /></p>
+<p><strong>Figure 5.1:</strong> End-to-end project workflow from raw event log to deployed web application.</p>
+<hr />
+<h2 id="6-system-architecture">6. System Architecture</h2>
+<h3 id="61-high-level-architecture">6.1 High-Level Architecture</h3>
+<p>The system has three layers:</p>
+<ol>
+<li><strong>Data / Model layer</strong> — CSV log, trained Keras model, encoder, max length, metrics images  </li>
+<li><strong>Backend layer</strong> — Flask app that loads artifacts once and exposes pages + JSON API  </li>
+<li><strong>Frontend layer</strong> — multipage responsive dashboard (Home, Predict, About, Results, Model Information)</li>
+</ol>
+<h3 id="62-backend-components">6.2 Backend Components</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app.py</code></td>
+<td>Routes, prediction helpers, template context</td>
+</tr>
+<tr>
+<td><code>lstm_model.keras</code></td>
+<td>Trained LSTM weights/architecture</td>
+</tr>
+<tr>
+<td><code>encoder.pkl</code></td>
+<td>Activity ↔ integer mapping</td>
+</tr>
+<tr>
+<td><code>max_length.pkl</code></td>
+<td>Padding length (14)</td>
+</tr>
+<tr>
+<td><code>classification_report.txt</code></td>
+<td>Per-class metrics shown on Home</td>
+</tr>
+<tr>
+<td><code>dataset_stats.pkl</code></td>
+<td>Cached dataset summary numbers</td>
+</tr>
+</tbody>
+</table>
+<p>Important design choice: <strong>the model is loaded once at startup</strong>, not on every request. That keeps latency acceptable and avoids repeated TensorFlow initialization cost.</p>
+<h3 id="63-frontend-pages">6.3 Frontend Pages</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td>Project intro, highlights, animated classification report</td>
+</tr>
+<tr>
+<td>Predict</td>
+<td>Sequence builder + live prediction + session history</td>
+</tr>
+<tr>
+<td>About</td>
+<td>Narrative + dataset information</td>
+</tr>
+<tr>
+<td>Results</td>
+<td>Accuracy graph, loss graph, confusion matrix, metric cards</td>
+</tr>
+<tr>
+<td>Model Information</td>
+<td>Algorithm details, artifacts, activity vocabulary</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-api-contract">6.4 API Contract</h3>
+<p><code>POST /api/predict</code></p>
+<p>Request:</p>
+<pre><code class="language-json">{
+  &quot;activities&quot;: [&quot;Assign seriousness&quot;, &quot;Take in charge ticket&quot;]
+}
+</code></pre>
+<p>Response:</p>
+<pre><code class="language-json">{
+  &quot;success&quot;: true,
+  &quot;prediction&quot;: &quot;Resolve ticket&quot;,
+  &quot;confidence&quot;: 69.37,
+  &quot;sequence_length&quot;: 2,
+  &quot;input_sequence&quot;: [&quot;Assign seriousness&quot;, &quot;Take in charge ticket&quot;]
+}
+</code></pre>
+<h3 id="65-architecture-qualities">6.5 Architecture Qualities</h3>
+<ul>
+<li><strong>Separation of concerns:</strong> UI never talks to TensorFlow directly  </li>
+<li><strong>Safety:</strong> invalid activities return JSON errors instead of crashing  </li>
+<li><strong>Explainability for demos:</strong> confidence bar + history table  </li>
+<li><strong>Reproducibility:</strong> frozen artifacts; website does not retrain  </li>
+</ul>
+<hr />
+<h2 id="7-model-development">7. Model Development</h2>
+<h3 id="71-model-choice-lstm">7.1 Model Choice: LSTM</h3>
+<p>An LSTM cell maintains a cell state and gates (forget, input, output). In plain language: it learns what to remember from earlier ticket steps and what to ignore. That is a natural fit for workflow prediction, where an early <em>Assign seriousness</em> can still influence a later transition.</p>
+<h3 id="72-lstm-architecture-used-in-this-project">7.2 LSTM Architecture Used in This Project</h3>
+<p>Conceptually the network follows:</p>
+<p><strong>Input sequence (length 14)</strong><br />
+→ <strong>sequence representation / embedding style encoding</strong><br />
+→ <strong>LSTM layer(s) for temporal features</strong><br />
+→ <strong>Dense layer</strong><br />
+→ <strong>Softmax over 14 activities</strong></p>
+<p><img alt="LSTM Architecture" src="file:///C:/Rahul/Rahul/Predictive%20Modeling/Dataset%20belonging%20to%20the%20help%20desk%20log%20of%20an%20Italian%20Company_1_all/project/static/images/lstm_architecture.png" /></p>
+<p><strong>Figure 7.1:</strong> Logical LSTM architecture for next activity prediction.</p>
+<h3 id="73-training-setup-conceptual">7.3 Training Setup (Conceptual)</h3>
+<p>While the deployed app does not retrain, the model development stage typically used:</p>
+<ul>
+<li><strong>Loss:</strong> categorical cross-entropy  </li>
+<li><strong>Metric:</strong> accuracy  </li>
+<li><strong>Output classes:</strong> 14  </li>
+<li><strong>Input shape:</strong> <code>(None, 14)</code>  </li>
+<li><strong>Train/validation monitoring:</strong> accuracy &amp; loss curves over epochs  </li>
+</ul>
+<p>Artifacts saved after training:</p>
+<ul>
+<li><code>lstm_model.keras</code></li>
+<li><code>encoder.pkl</code></li>
+<li><code>max_length.pkl</code></li>
+</ul>
+<h3 id="74-why-not-retrain-in-the-website">7.4 Why Not Retrain in the Website?</h3>
+<p>Retraining on every demo machine is slow, fragile, and unnecessary for evaluation. The internship goal is to show a complete predictive product: fixed model + trustworthy UI + transparent metrics.</p>
+<h3 id="75-application-integration">7.5 Application Integration</h3>
+<p><code>generate_plots.py</code> (optional utility) rebuilds evaluation charts from the CSV and model. The Flask app reads those images on the Results page and parses <code>classification_report.txt</code> for the Home page table.</p>
+<hr />
+<h2 id="8-results-and-discussion">8. Results and Discussion</h2>
+<h3 id="81-headline-metrics">8.1 Headline Metrics</h3>
+<p>From the classification report on the evaluation set:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall accuracy</td>
+<td><strong>0.79 (79%)</strong></td>
+</tr>
+<tr>
+<td>Weighted precision</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>Weighted recall</td>
+<td>0.79</td>
+</tr>
+<tr>
+<td>Weighted F1-score</td>
+<td>0.74</td>
+</tr>
+<tr>
+<td>Macro precision</td>
+<td>0.32</td>
+</tr>
+<tr>
+<td>Macro recall</td>
+<td>0.29</td>
+</tr>
+<tr>
+<td>Macro F1-score</td>
+<td>0.28</td>
+</tr>
+<tr>
+<td>Support (test samples)</td>
+<td>3,225</td>
+</tr>
+</tbody>
+</table>
+<p>A separate hold-out script run during website preparation measured around <strong>80.05%</strong> accuracy depending on split randomness—consistent with the ~79% report figure.</p>
+<h3 id="82-accuracy-graph">8.2 Accuracy Graph</h3>
+<p><img alt="Accuracy Graph" src="file:///C:/Rahul/Rahul/Predictive%20Modeling/Dataset%20belonging%20to%20the%20help%20desk%20log%20of%20an%20Italian%20Company_1_all/project/static/images/accuracy_graph.png" /></p>
+<p><strong>Figure 8.1:</strong> Training vs validation accuracy over epochs.</p>
+<p><strong>Discussion:</strong><br />
+Both curves rise quickly in the first epochs and then flatten near the high‑70% / ~80% region. Validation accuracy stays close to training accuracy, which is a healthy sign: the network is not wildly overfitting in the classic “train 99%, val 60%” sense. The early jump suggests the dominant workflow patterns are learnable fast; later epochs mainly polish decision boundaries.</p>
+<h3 id="83-loss-graph">8.3 Loss Graph</h3>
+<p><img alt="Loss Graph" src="file:///C:/Rahul/Rahul/Predictive%20Modeling/Dataset%20belonging%20to%20the%20help%20desk%20log%20of%20an%20Italian%20Company_1_all/project/static/images/loss_graph.png" /></p>
+<p><strong>Figure 8.2:</strong> Training vs validation loss over epochs.</p>
+<p><strong>Discussion:</strong><br />
+Loss drops sharply at the beginning, then decreases slowly. Training and validation losses stay near each other after the first couple of epochs. That alignment supports the accuracy plot story: the model converges to a stable regime rather than memorizing only the training prefixes.</p>
+<h3 id="84-confusion-matrix">8.4 Confusion Matrix</h3>
+<p><img alt="Confusion Matrix" src="file:///C:/Rahul/Rahul/Predictive%20Modeling/Dataset%20belonging%20to%20the%20help%20desk%20log%20of%20an%20Italian%20Company_1_all/project/static/images/confusion_matrix.png" /></p>
+<p><strong>Figure 8.3:</strong> Confusion matrix of predicted vs actual next activities (class ids 0–9 shown in the exported figure; full label mapping is in the encoder).</p>
+<p><strong>Discussion:</strong><br />
+Dark cells on the diagonal mean correct predictions. The strongest diagonals correspond to frequent classes—exactly what we expect under imbalance. Off-diagonal mass shows where the model confuses similar lifecycle steps. In practical terms: the system is reliable for common paths and weaker on rare activities that barely appear in training.</p>
+<h3 id="85-per-class-classification-report-selected">8.5 Per-Class Classification Report (Selected)</h3>
+<table>
+<thead>
+<tr>
+<th>Class ID</th>
+<th>Activity (encoder mapping)</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Assign seriousness</td>
+<td>0.82</td>
+<td>0.16</td>
+<td>0.26</td>
+<td>90</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Closed</td>
+<td>0.92</td>
+<td>1.00</td>
+<td>0.96</td>
+<td>908</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Resolve ticket</td>
+<td>0.66</td>
+<td>0.88</td>
+<td>0.75</td>
+<td>938</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Take in charge ticket</td>
+<td>0.83</td>
+<td>0.85</td>
+<td>0.84</td>
+<td>950</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Wait</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>297</td>
+</tr>
+<tr>
+<td>2 / 6 / 7 / 8 / 12</td>
+<td>Rare classes</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>very small</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading this honestly:</strong><br />
+<em>Closed</em> is predicted extremely well. <em>Take in charge ticket</em> and <em>Resolve ticket</em> are solid. <em>Assign seriousness</em> has decent precision but poor recall—when the true next step is assign-seriousness, the model often misses it, yet when it predicts that class it is often right. Several rare classes score zero; with 1–22 samples, there is almost nothing to learn.</p>
+<p>This is not a failure of the website; it is a property of the data. Any serious discussion section should say that out loud.</p>
+<h3 id="86-website-screenshots">8.6 Website Screenshots</h3>
+<p>Capture these from the running app at <code>http://127.0.0.1:5000</code> for the final bound report / PPT. Suggested figures:</p>
+<ol>
+<li><strong>Home page</strong> — hero + classification report table  </li>
+<li><strong>Predict page</strong> — sequence builder with a successful prediction  </li>
+<li><strong>Results page</strong> — accuracy, loss, confusion matrix together  </li>
+<li><strong>Model Information page</strong> — artifacts and activity tags  </li>
+<li><strong>About page</strong> — dataset stats cards  </li>
+</ol>
+<p>Placeholder / generated preview cards also exist under <code>static/images/screenshot_*.png</code> if temporary figures are needed before final screen capture.</p>
+<p><strong>Figure 8.4 (recommended):</strong> Home page with classification report.<br />
+<strong>Figure 8.5 (recommended):</strong> Predict page showing sequence → prediction → confidence.<br />
+<strong>Figure 8.6 (recommended):</strong> Results dashboard with the three evaluation graphs.</p>
+<h3 id="87-qualitative-demo-behavior">8.7 Qualitative Demo Behavior</h3>
+<p>Example (actual API behavior observed during development):</p>
+<ul>
+<li>Input: <code>["Assign seriousness"]</code>  </li>
+<li>Output: often <code>Take in charge ticket</code> with high confidence (~84%)</li>
+</ul>
+<p>That matches common sense in help desk flows: after seriousness is assigned, someone usually takes the ticket in charge.</p>
+<h3 id="88-discussion-summary">8.8 Discussion Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Strength</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong accuracy on frequent activities</td>
+<td>Weak / zero scores on rare classes</td>
+</tr>
+<tr>
+<td>Stable train/val curves</td>
+<td>Macro F1 remains low due to imbalance</td>
+</tr>
+<tr>
+<td>End-to-end deployable demo</td>
+<td>Uses activity sequence only (no extra attributes)</td>
+</tr>
+<tr>
+<td>Clear confidence output for users</td>
+<td>Confidence can be over-optimistic on ambiguous prefixes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-conclusion">9. Conclusion</h2>
+<p>This internship project set out to predict the next software help-desk activity from historical event sequences and to package that capability as a usable web system. Both parts were delivered.</p>
+<p>On the modeling side, an LSTM classifier trained on the Italian Help Desk Event Log reaches roughly <strong>79% accuracy</strong>. Learning curves show quick convergence and closely aligned training/validation behavior. The confusion matrix and classification report make the success conditional: frequent lifecycle steps are predicted well; rare steps are not. That is an honest outcome for an imbalanced real-world log.</p>
+<p>On the systems side, the Flask application loads the frozen model artifacts once, lets users build multi-step activity sequences, and returns predictions with confidence scores. Supporting pages present dataset context, model information, and evaluation graphics—so a reviewer can see not only a demo button, but the evidence behind it.</p>
+<p>In short, the project demonstrates a complete applied pipeline:</p>
+<p><strong>event log → sequence learning → rigorous metrics → interactive product.</strong></p>
+<hr />
+<h2 id="10-future-scope">10. Future Scope</h2>
+<p>There are several natural extensions if this work continues beyond the internship:</p>
+<ol>
+<li>
+<p><strong>Handle class imbalance explicitly</strong><br />
+   Class weights, focal loss, oversampling rare prefixes, or hierarchical prediction (frequent vs rare heads).</p>
+</li>
+<li>
+<p><strong>Richer input features</strong><br />
+   Add seriousness, product, service level, or resource as side inputs alongside the activity sequence.</p>
+</li>
+<li>
+<p><strong>Deeper / alternative architectures</strong><br />
+   Stacked LSTMs, bidirectional LSTM, GRU, or Transformer encoders for longer dependencies.</p>
+</li>
+<li>
+<p><strong>Remaining-time and outcome prediction</strong><br />
+   Predict not only the next activity but also expected closure time or final status.</p>
+</li>
+<li>
+<p><strong>Calibrated confidence</strong><br />
+   Temperature scaling or conformal prediction so the UI confidence bar better matches true correctness likelihood.</p>
+</li>
+<li>
+<p><strong>Production hardening</strong><br />
+   Dockerize the app, add authentication, log predictions, and set up monitoring for drift when real ticket distributions change.</p>
+</li>
+<li>
+<p><strong>Explainability</strong><br />
+   Attention weights or prefix contribution views so analysts can see <em>why</em> the model preferred one next step.</p>
+</li>
+<li>
+<p><strong>Human-in-the-loop feedback</strong><br />
+   Allow agents to confirm or correct predictions and periodically fine-tune the model.</p>
+</li>
+</ol>
+<hr />
+<h2 id="appendix-a-how-to-run-the-application">Appendix A — How to Run the Application</h2>
+<pre><code class="language-bash">py -3.12 -m pip install -r requirements.txt
+py -3.12 app.py
+</code></pre>
+<p>Open: <a href="http://127.0.0.1:5000">http://127.0.0.1:5000</a></p>
+<blockquote>
+<p>Use Python 3.9–3.12. TensorFlow does not support Python 3.14 at the time of this project.</p>
+</blockquote>
+<h2 id="appendix-b-key-project-files">Appendix B — Key Project Files</h2>
+<pre><code class="language-text">project/
+├── app.py
+├── lstm_model.keras
+├── encoder.pkl
+├── max_length.pkl
+├── classification_report.txt
+├── generate_plots.py
+├── Project_Report.md          ← this document
+├── templates/                 ← Home, Predict, About, Results, Model
+└── static/images/
+    ├── workflow_diagram.png
+    ├── lstm_architecture.png
+    ├── accuracy_graph.png
+    ├── loss_graph.png
+    ├── confusion_matrix.png
+    └── activity_distribution.png
+</code></pre>
+<h2 id="appendix-c-figure-checklist-for-submission">Appendix C — Figure Checklist for Submission</h2>
+<ul>
+<li>[x] Workflow Diagram — <code>static/images/workflow_diagram.png</code>  </li>
+<li>[x] LSTM Architecture — <code>static/images/lstm_architecture.png</code>  </li>
+<li>[x] Accuracy Graph — <code>static/images/accuracy_graph.png</code>  </li>
+<li>[x] Loss Graph — <code>static/images/loss_graph.png</code>  </li>
+<li>[x] Confusion Matrix — <code>static/images/confusion_matrix.png</code>  </li>
+<li>[ ] Website Screenshots — capture from live UI for final PDF/Word binding  </li>
+</ul>
+<hr />
+<p><strong>Declaration (suggested text for your bound report):</strong><br />
+<em>This project report is submitted as part of the Batch 5 Internship. The model artifacts and evaluation figures included here correspond to the Software Behavior Prediction system developed and demonstrated during the internship period.</em></p>
+<hr />
+<p><em>End of Report</em></p>
+</body>
+</html>

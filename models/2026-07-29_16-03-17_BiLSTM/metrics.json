@@ -1,0 +1,13 @@
+{
+  "model_type": "Bi-LSTM",
+  "accuracy": 73.3,
+  "precision": 60.54,
+  "recall": 73.3,
+  "f1": 65.36,
+  "val_loss": 0.7166,
+  "train_time": 23.66,
+  "train_time_label": "23s",
+  "prediction_time": 3.1013,
+  "params": 68878,
+  "dataset": "hospital_workflow_1000_rows.csv"
+}

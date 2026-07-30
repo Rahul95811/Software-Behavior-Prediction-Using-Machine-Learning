@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Model Manager · Software Behavior Prediction{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Saved Runs</p>
+    <h1>Model Manager</h1>
+    <p>Every trained model can be tested independently. Click <strong>Predict</strong> to open that model’s dedicated prediction page.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="glass-card active-model-banner">
+      <div>
+        <p class="eyebrow" style="margin-bottom:0.4rem;">Tip</p>
+        <h3>Test any model without activation</h3>
+        <p class="card-hint" style="margin:0.35rem 0 0;">
+          Newly trained models are ready immediately. The original project Predict page stays unchanged.
+        </p>
+      </div>
+      <a href="{{ url_for('trainer.train_model_page') }}" class="btn btn-primary">Train New Model</a>
+    </div>
+
+    <div class="glass-card" style="margin-top:1.25rem;">
+      <div class="table-wrap">
+        <table class="history-table" id="models-table">
+          <thead>
+            <tr>
+              <th>Model Name</th>
+              <th>Type</th>
+              <th>Dataset</th>
+              <th>Accuracy</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in models %}
+            <tr data-id="{{ m.id }}">
+              <td><strong>{{ m.name }}</strong></td>
+              <td>{{ m.model_type }}</td>
+              <td>{{ m.dataset }}</td>
+              <td>{{ m.accuracy }}%</td>
+              <td>{{ m.created_at }}</td>
+              <td><span class="status-pill {{ m.status }}">{{ m.status }}</span></td>
+              <td class="actions-cell">
+                <a class="btn btn-primary btn-sm" href="{{ url_for('trainer.predict_model_page', model_id=m.id) }}">Predict</a>
+                <a class="btn btn-ghost btn-sm" href="{{ url_for('trainer.api_download_artifact', model_id=m.id, kind='zip') }}">Download</a>
+                <button class="btn btn-ghost btn-sm btn-rename" data-id="{{ m.id }}" data-name="{{ m.name }}">Rename</button>
+                {% if not m.is_original %}
+                <button class="btn btn-ghost btn-sm btn-delete" data-id="{{ m.id }}">Delete</button>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="glass-card" style="margin-top:1.25rem;" id="artifact-panel">
+      <h3>Downloads for Selected Model</h3>
+      <div class="form-group" style="max-width:360px;">
+        <label>Model</label>
+        <select id="artifact-model" class="select-input">
+          {% for m in models %}
+          <option value="{{ m.id }}">{{ m.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="btn-row" id="artifact-links"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='model_manager.js') }}"></script>
+{% endblock %}

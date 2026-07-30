@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block title %}Home · Software Behavior Prediction{% endblock %}
+
+{% block content %}
+<section class="hero hero-page">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Batch 5 Internship project</p>
+    <h1>Software Behavior Prediction Using Machine Learning</h1>
+    <p class="hero-sub">
+      Predict the next software workflow activity using a trained LSTM model
+      developed on the Help Desk Event Log Dataset.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('predict_page') }}" class="btn btn-primary btn-lg">Get Started</a>
+      <a href="{{ url_for('results') }}" class="btn btn-secondary btn-lg">View Results</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Project Highlights</h2>
+      <p>A complete AI web application for next-activity prediction in software help-desk workflows.</p>
+    </div>
+    <div class="highlight-grid">
+      <article class="glass-card highlight-card">
+        <span class="highlight-num">01</span>
+        <h3>LSTM Deep Learning</h3>
+        <p>Sequence model trained to learn temporal patterns from historical ticket event logs.</p>
+      </article>
+      <article class="glass-card highlight-card">
+        <span class="highlight-num">02</span>
+        <h3>Real Dataset</h3>
+        <p>Built on the Help Desk Event Log of an Italian company with {{ stats.n_events|default(21348) }} events.</p>
+      </article>
+      <article class="glass-card highlight-card">
+        <span class="highlight-num">03</span>
+        <h3>Live Predictions</h3>
+        <p>Interactive sequence builder that returns the next activity with a confidence score.</p>
+      </article>
+      <article class="glass-card highlight-card">
+        <span class="highlight-num">04</span>
+        <h3>Evaluated Accuracy</h3>
+        <p>Hold-out evaluation around {{ stats.test_accuracy|default(79.07) }}% for next activity prediction.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Classification Report</h2>
+      <p>Per-class precision, recall, and F1-score from the trained LSTM evaluation.</p>
+    </div>
+
+    {% if report.summary.accuracy %}
+    <div class="report-summary perspective-stage">
+      <article class="glass-card report-stat card-3d" style="--i:0">
+        <span class="report-stat-value count-up" data-target="{{ '%.2f'|format(report.summary.accuracy.score * 100) }}">0</span>
+        <span class="report-stat-label">Overall Accuracy</span>
+      </article>
+      {% if report.summary.weighted_avg %}
+      <article class="glass-card report-stat card-3d" style="--i:1">
+        <span class="report-stat-value count-up" data-target="{{ '%.2f'|format(report.summary.weighted_avg.f1 * 100) }}">0</span>
+        <span class="report-stat-label">Weighted F1-Score</span>
+      </article>
+      <article class="glass-card report-stat card-3d" style="--i:2">
+        <span class="report-stat-value count-up" data-target="{{ '%.2f'|format(report.summary.weighted_avg.precision * 100) }}">0</span>
+        <span class="report-stat-label">Weighted Precision</span>
+      </article>
+      <article class="glass-card report-stat card-3d" style="--i:3">
+        <span class="report-stat-value count-up" data-target="{{ report.summary.accuracy.support }}" data-suffix="">0</span>
+        <span class="report-stat-label">Test Support</span>
+      </article>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="glass-card report-card report-card-3d">
+      <div class="table-wrap report-table-wrap">
+        <table class="report-table" id="classification-report-table">
+          <thead>
+            <tr>
+              <th>Class ID</th>
+              <th>Activity</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1-Score</th>
+              <th>Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in report.rows %}
+            <tr class="report-row" style="--i: {{ loop.index0 }}">
+              <td><span class="class-id">{{ row.id }}</span></td>
+              <td class="activity-cell">{{ row.name }}</td>
+              <td>
+                <div class="metric-cell">
+                  <span class="metric-num">{{ "%.2f"|format(row.precision) }}</span>
+                  <div class="metric-bar"><span style="--score: {{ row.precision }}"></span></div>
+                </div>
+              </td>
+              <td>
+                <div class="metric-cell">
+                  <span class="metric-num">{{ "%.2f"|format(row.recall) }}</span>
+                  <div class="metric-bar"><span style="--score: {{ row.recall }}"></span></div>
+                </div>
+              </td>
+              <td>
+                <div class="metric-cell">
+                  <span class="metric-num">{{ "%.2f"|format(row.f1) }}</span>
+                  <div class="metric-bar f1"><span style="--score: {{ row.f1 }}"></span></div>
+                </div>
+              </td>
+              <td class="support-cell">{{ row.support }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6">Classification report not available.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+          {% if report.summary.macro_avg or report.summary.weighted_avg %}
+          <tfoot>
+            {% if report.summary.macro_avg %}
+            <tr class="report-row summary-row" style="--i: {{ report.rows|length }}">
+              <td colspan="2"><strong>Macro Avg</strong></td>
+              <td>{{ "%.2f"|format(report.summary.macro_avg.precision) }}</td>
+              <td>{{ "%.2f"|format(report.summary.macro_avg.recall) }}</td>
+              <td>{{ "%.2f"|format(report.summary.macro_avg.f1) }}</td>
+              <td>{{ report.summary.macro_avg.support }}</td>
+            </tr>
+            {% endif %}
+            {% if report.summary.weighted_avg %}
+            <tr class="report-row summary-row" style="--i: {{ report.rows|length + 1 }}">
+              <td colspan="2"><strong>Weighted Avg</strong></td>
+              <td>{{ "%.2f"|format(report.summary.weighted_avg.precision) }}</td>
+              <td>{{ "%.2f"|format(report.summary.weighted_avg.recall) }}</td>
+              <td>{{ "%.2f"|format(report.summary.weighted_avg.f1) }}</td>
+              <td>{{ report.summary.weighted_avg.support }}</td>
+            </tr>
+            {% endif %}
+          </tfoot>
+          {% endif %}
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container cta-band glass-card">
+    <div>
+      <h2>Ready to predict the next activity?</h2>
+      <p>Build a workflow sequence and run the trained LSTM model instantly.</p>
+    </div>
+    <a href="{{ url_for('predict_page') }}" class="btn btn-primary btn-lg">Go to Predict</a>
+  </div>
+</section>
+{% endblock %}

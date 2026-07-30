@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Model Information · Software Behavior Prediction{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Architecture & Artifacts</p>
+    <h1>Model Information</h1>
+    <p>Overview of the trained deep learning pipeline powering this application.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="info-grid info-grid-model">
+      <article class="glass-card info-card">
+        <span class="info-label">Algorithm</span>
+        <strong>LSTM</strong>
+      </article>
+      <article class="glass-card info-card">
+        <span class="info-label">Dataset</span>
+        <strong>Help Desk Event Log Dataset</strong>
+      </article>
+      <article class="glass-card info-card">
+        <span class="info-label">Test Accuracy</span>
+        <strong>{{ stats.test_accuracy }}%</strong>
+      </article>
+      <article class="glass-card info-card">
+        <span class="info-label">Framework</span>
+        <strong>TensorFlow / Keras</strong>
+      </article>
+      <article class="glass-card info-card">
+        <span class="info-label">Prediction Type</span>
+        <strong>Next Activity Prediction</strong>
+      </article>
+      <article class="glass-card info-card">
+        <span class="info-label">Max Sequence Length</span>
+        <strong>{{ max_length }}</strong>
+      </article>
+    </div>
+
+    <div class="content-grid">
+      <article class="glass-card">
+        <h3>Model Artifacts</h3>
+        <ul class="plain-list">
+          <li><code>lstm_model.keras</code> — trained LSTM network</li>
+          <li><code>encoder.pkl</code> — LabelEncoder for activity names</li>
+          <li><code>max_length.pkl</code> — padding length used at train time</li>
+        </ul>
+      </article>
+      <article class="glass-card">
+        <h3>Inference Pipeline</h3>
+        <ol class="numbered-list">
+          <li>User builds a previous-activity sequence</li>
+          <li>Activities are encoded with the saved LabelEncoder</li>
+          <li>Sequence is padded / truncated to max length</li>
+          <li>LSTM outputs class probabilities</li>
+          <li>Highest probability is mapped back to an activity name</li>
+        </ol>
+      </article>
+    </div>
+
+    <article class="glass-card">
+      <h3>Activity Vocabulary (from encoder)</h3>
+      <div class="tag-cloud">
+        {% for activity in activities %}
+        <span class="tag">{{ activity }}</span>
+        {% endfor %}
+      </div>
+    </article>
+
+    <div class="glass-card chart-card">
+      <h3>Dataset Activity Overview</h3>
+      <img class="chart-img" src="{{ url_for('static', filename='images/activity_distribution.png') }}" alt="Dataset activity distribution" />
+    </div>
+  </div>
+</section>
+{% endblock %}

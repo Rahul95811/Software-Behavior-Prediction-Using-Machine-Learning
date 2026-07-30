@@ -1,0 +1,501 @@
+Case ID,Activity,Timestamp,Resource
+C0001,Assign Seriousness,2026-01-01 09:00:00,Frank
+C0001,Request Information,2026-01-01 09:15:00,Charlie
+C0001,Wait,2026-01-01 09:30:00,Bob
+C0001,Resolve Ticket,2026-01-01 09:45:00,Bob
+C0001,Closed,2026-01-01 10:00:00,Bob
+C0002,Assign Seriousness,2026-01-01 10:00:00,Emma
+C0002,Request Information,2026-01-01 10:15:00,David
+C0002,Wait,2026-01-01 10:30:00,Alice
+C0002,Resolve Ticket,2026-01-01 10:45:00,Alice
+C0002,Closed,2026-01-01 11:00:00,Alice
+C0003,Assign Seriousness,2026-01-01 11:00:00,Emma
+C0003,Take in Charge Ticket,2026-01-01 11:15:00,Bob
+C0003,Wait,2026-01-01 11:30:00,Frank
+C0003,Resolve Ticket,2026-01-01 11:45:00,Frank
+C0003,Closed,2026-01-01 12:00:00,Frank
+C0004,Assign Seriousness,2026-01-01 12:00:00,David
+C0004,Request Information,2026-01-01 12:15:00,Emma
+C0004,Create SW Anomaly,2026-01-01 12:30:00,Charlie
+C0004,Resolve Ticket,2026-01-01 12:45:00,Alice
+C0004,Closed,2026-01-01 13:00:00,Bob
+C0005,Assign Seriousness,2026-01-01 13:00:00,Charlie
+C0005,Request Information,2026-01-01 13:15:00,Bob
+C0005,Create SW Anomaly,2026-01-01 13:30:00,Bob
+C0005,Wait,2026-01-01 13:45:00,Charlie
+C0005,Closed,2026-01-01 14:00:00,Alice
+C0006,Assign Seriousness,2026-01-01 14:00:00,Charlie
+C0006,Take in Charge Ticket,2026-01-01 14:15:00,Charlie
+C0006,Create SW Anomaly,2026-01-01 14:30:00,Emma
+C0006,Resolve Ticket,2026-01-01 14:45:00,Charlie
+C0006,Closed,2026-01-01 15:00:00,Alice
+C0007,Assign Seriousness,2026-01-01 15:00:00,David
+C0007,Request Information,2026-01-01 15:15:00,Alice
+C0007,Create SW Anomaly,2026-01-01 15:30:00,Emma
+C0007,Resolve Ticket,2026-01-01 15:45:00,Charlie
+C0007,Closed,2026-01-01 16:00:00,Frank
+C0008,Assign Seriousness,2026-01-01 16:00:00,Frank
+C0008,Request Information,2026-01-01 16:15:00,Alice
+C0008,Create SW Anomaly,2026-01-01 16:30:00,Alice
+C0008,Resolve Ticket,2026-01-01 16:45:00,Frank
+C0008,Closed,2026-01-01 17:00:00,Bob
+C0009,Assign Seriousness,2026-01-01 17:00:00,Alice
+C0009,Analyze Issue,2026-01-01 17:15:00,David
+C0009,Wait,2026-01-01 17:30:00,Charlie
+C0009,Resolve Ticket,2026-01-01 17:45:00,David
+C0009,Closed,2026-01-01 18:00:00,Frank
+C0010,Assign Seriousness,2026-01-01 18:00:00,Charlie
+C0010,Analyze Issue,2026-01-01 18:15:00,Bob
+C0010,Wait,2026-01-01 18:30:00,Frank
+C0010,Wait,2026-01-01 18:45:00,Charlie
+C0010,Closed,2026-01-01 19:00:00,Frank
+C0011,Assign Seriousness,2026-01-01 19:00:00,Emma
+C0011,Request Information,2026-01-01 19:15:00,Frank
+C0011,Resolve Ticket,2026-01-01 19:30:00,Bob
+C0011,Resolve Ticket,2026-01-01 19:45:00,Emma
+C0011,Closed,2026-01-01 20:00:00,Frank
+C0012,Assign Seriousness,2026-01-01 20:00:00,David
+C0012,Take in Charge Ticket,2026-01-01 20:15:00,Charlie
+C0012,Wait,2026-01-01 20:30:00,Frank
+C0012,Wait,2026-01-01 20:45:00,Frank
+C0012,Closed,2026-01-01 21:00:00,Emma
+C0013,Assign Seriousness,2026-01-01 21:00:00,Alice
+C0013,Take in Charge Ticket,2026-01-01 21:15:00,Bob
+C0013,Resolve Ticket,2026-01-01 21:30:00,Alice
+C0013,Wait,2026-01-01 21:45:00,Charlie
+C0013,Closed,2026-01-01 22:00:00,David
+C0014,Assign Seriousness,2026-01-01 22:00:00,Emma
+C0014,Analyze Issue,2026-01-01 22:15:00,Frank
+C0014,Wait,2026-01-01 22:30:00,Charlie
+C0014,Resolve Ticket,2026-01-01 22:45:00,Bob
+C0014,Closed,2026-01-01 23:00:00,Frank
+C0015,Assign Seriousness,2026-01-01 23:00:00,Bob
+C0015,Analyze Issue,2026-01-01 23:15:00,Charlie
+C0015,Create SW Anomaly,2026-01-01 23:30:00,Bob
+C0015,Wait,2026-01-01 23:45:00,Bob
+C0015,Closed,2026-01-02 00:00:00,Frank
+C0016,Assign Seriousness,2026-01-02 00:00:00,Frank
+C0016,Request Information,2026-01-02 00:15:00,Emma
+C0016,Resolve Ticket,2026-01-02 00:30:00,David
+C0016,Wait,2026-01-02 00:45:00,Emma
+C0016,Closed,2026-01-02 01:00:00,David
+C0017,Assign Seriousness,2026-01-02 01:00:00,Emma
+C0017,Analyze Issue,2026-01-02 01:15:00,David
+C0017,Wait,2026-01-02 01:30:00,Alice
+C0017,Resolve Ticket,2026-01-02 01:45:00,Alice
+C0017,Closed,2026-01-02 02:00:00,Alice
+C0018,Assign Seriousness,2026-01-02 02:00:00,Frank
+C0018,Take in Charge Ticket,2026-01-02 02:15:00,David
+C0018,Resolve Ticket,2026-01-02 02:30:00,Emma
+C0018,Resolve Ticket,2026-01-02 02:45:00,Alice
+C0018,Closed,2026-01-02 03:00:00,David
+C0019,Assign Seriousness,2026-01-02 03:00:00,Emma
+C0019,Analyze Issue,2026-01-02 03:15:00,Charlie
+C0019,Resolve Ticket,2026-01-02 03:30:00,Emma
+C0019,Wait,2026-01-02 03:45:00,Alice
+C0019,Closed,2026-01-02 04:00:00,Frank
+C0020,Assign Seriousness,2026-01-02 04:00:00,Frank
+C0020,Request Information,2026-01-02 04:15:00,Charlie
+C0020,Wait,2026-01-02 04:30:00,Alice
+C0020,Wait,2026-01-02 04:45:00,Charlie
+C0020,Closed,2026-01-02 05:00:00,David
+C0021,Assign Seriousness,2026-01-02 05:00:00,Frank
+C0021,Take in Charge Ticket,2026-01-02 05:15:00,Frank
+C0021,Create SW Anomaly,2026-01-02 05:30:00,Charlie
+C0021,Resolve Ticket,2026-01-02 05:45:00,Emma
+C0021,Closed,2026-01-02 06:00:00,Bob
+C0022,Assign Seriousness,2026-01-02 06:00:00,Frank
+C0022,Request Information,2026-01-02 06:15:00,Emma
+C0022,Wait,2026-01-02 06:30:00,Emma
+C0022,Wait,2026-01-02 06:45:00,Bob
+C0022,Closed,2026-01-02 07:00:00,Bob
+C0023,Assign Seriousness,2026-01-02 07:00:00,Emma
+C0023,Analyze Issue,2026-01-02 07:15:00,Charlie
+C0023,Wait,2026-01-02 07:30:00,David
+C0023,Resolve Ticket,2026-01-02 07:45:00,Alice
+C0023,Closed,2026-01-02 08:00:00,Alice
+C0024,Assign Seriousness,2026-01-02 08:00:00,Alice
+C0024,Analyze Issue,2026-01-02 08:15:00,Bob
+C0024,Create SW Anomaly,2026-01-02 08:30:00,Emma
+C0024,Resolve Ticket,2026-01-02 08:45:00,Alice
+C0024,Closed,2026-01-02 09:00:00,Alice
+C0025,Assign Seriousness,2026-01-02 09:00:00,Emma
+C0025,Request Information,2026-01-02 09:15:00,Bob
+C0025,Create SW Anomaly,2026-01-02 09:30:00,Bob
+C0025,Resolve Ticket,2026-01-02 09:45:00,Frank
+C0025,Closed,2026-01-02 10:00:00,David
+C0026,Assign Seriousness,2026-01-02 10:00:00,Emma
+C0026,Request Information,2026-01-02 10:15:00,Emma
+C0026,Wait,2026-01-02 10:30:00,David
+C0026,Wait,2026-01-02 10:45:00,Bob
+C0026,Closed,2026-01-02 11:00:00,Emma
+C0027,Assign Seriousness,2026-01-02 11:00:00,Frank
+C0027,Request Information,2026-01-02 11:15:00,Charlie
+C0027,Resolve Ticket,2026-01-02 11:30:00,David
+C0027,Resolve Ticket,2026-01-02 11:45:00,Frank
+C0027,Closed,2026-01-02 12:00:00,Frank
+C0028,Assign Seriousness,2026-01-02 12:00:00,Alice
+C0028,Analyze Issue,2026-01-02 12:15:00,Bob
+C0028,Create SW Anomaly,2026-01-02 12:30:00,Bob
+C0028,Wait,2026-01-02 12:45:00,Alice
+C0028,Closed,2026-01-02 13:00:00,Charlie
+C0029,Assign Seriousness,2026-01-02 13:00:00,Emma
+C0029,Take in Charge Ticket,2026-01-02 13:15:00,Bob
+C0029,Resolve Ticket,2026-01-02 13:30:00,Alice
+C0029,Resolve Ticket,2026-01-02 13:45:00,Alice
+C0029,Closed,2026-01-02 14:00:00,Frank
+C0030,Assign Seriousness,2026-01-02 14:00:00,Alice
+C0030,Request Information,2026-01-02 14:15:00,Alice
+C0030,Wait,2026-01-02 14:30:00,Charlie
+C0030,Resolve Ticket,2026-01-02 14:45:00,Alice
+C0030,Closed,2026-01-02 15:00:00,Emma
+C0031,Assign Seriousness,2026-01-02 15:00:00,Bob
+C0031,Take in Charge Ticket,2026-01-02 15:15:00,Emma
+C0031,Create SW Anomaly,2026-01-02 15:30:00,Bob
+C0031,Wait,2026-01-02 15:45:00,Frank
+C0031,Closed,2026-01-02 16:00:00,Emma
+C0032,Assign Seriousness,2026-01-02 16:00:00,David
+C0032,Request Information,2026-01-02 16:15:00,David
+C0032,Create SW Anomaly,2026-01-02 16:30:00,Bob
+C0032,Resolve Ticket,2026-01-02 16:45:00,Alice
+C0032,Closed,2026-01-02 17:00:00,Alice
+C0033,Assign Seriousness,2026-01-02 17:00:00,David
+C0033,Request Information,2026-01-02 17:15:00,David
+C0033,Create SW Anomaly,2026-01-02 17:30:00,David
+C0033,Wait,2026-01-02 17:45:00,Frank
+C0033,Closed,2026-01-02 18:00:00,Alice
+C0034,Assign Seriousness,2026-01-02 18:00:00,Alice
+C0034,Request Information,2026-01-02 18:15:00,David
+C0034,Resolve Ticket,2026-01-02 18:30:00,Frank
+C0034,Resolve Ticket,2026-01-02 18:45:00,Charlie
+C0034,Closed,2026-01-02 19:00:00,Alice
+C0035,Assign Seriousness,2026-01-02 19:00:00,Emma
+C0035,Take in Charge Ticket,2026-01-02 19:15:00,David
+C0035,Wait,2026-01-02 19:30:00,Bob
+C0035,Resolve Ticket,2026-01-02 19:45:00,David
+C0035,Closed,2026-01-02 20:00:00,Bob
+C0036,Assign Seriousness,2026-01-02 20:00:00,Alice
+C0036,Analyze Issue,2026-01-02 20:15:00,David
+C0036,Create SW Anomaly,2026-01-02 20:30:00,Emma
+C0036,Resolve Ticket,2026-01-02 20:45:00,Alice
+C0036,Closed,2026-01-02 21:00:00,Alice
+C0037,Assign Seriousness,2026-01-02 21:00:00,Alice
+C0037,Request Information,2026-01-02 21:15:00,Bob
+C0037,Resolve Ticket,2026-01-02 21:30:00,Bob
+C0037,Resolve Ticket,2026-01-02 21:45:00,David
+C0037,Closed,2026-01-02 22:00:00,David
+C0038,Assign Seriousness,2026-01-02 22:00:00,Alice
+C0038,Analyze Issue,2026-01-02 22:15:00,Bob
+C0038,Wait,2026-01-02 22:30:00,David
+C0038,Wait,2026-01-02 22:45:00,Alice
+C0038,Closed,2026-01-02 23:00:00,David
+C0039,Assign Seriousness,2026-01-02 23:00:00,David
+C0039,Analyze Issue,2026-01-02 23:15:00,Frank
+C0039,Create SW Anomaly,2026-01-02 23:30:00,Frank
+C0039,Wait,2026-01-02 23:45:00,Emma
+C0039,Closed,2026-01-03 00:00:00,Frank
+C0040,Assign Seriousness,2026-01-03 00:00:00,Bob
+C0040,Request Information,2026-01-03 00:15:00,Charlie
+C0040,Create SW Anomaly,2026-01-03 00:30:00,Bob
+C0040,Resolve Ticket,2026-01-03 00:45:00,Alice
+C0040,Closed,2026-01-03 01:00:00,Emma
+C0041,Assign Seriousness,2026-01-03 01:00:00,Frank
+C0041,Request Information,2026-01-03 01:15:00,Charlie
+C0041,Resolve Ticket,2026-01-03 01:30:00,Alice
+C0041,Resolve Ticket,2026-01-03 01:45:00,Alice
+C0041,Closed,2026-01-03 02:00:00,Emma
+C0042,Assign Seriousness,2026-01-03 02:00:00,Alice
+C0042,Analyze Issue,2026-01-03 02:15:00,Emma
+C0042,Resolve Ticket,2026-01-03 02:30:00,Alice
+C0042,Resolve Ticket,2026-01-03 02:45:00,Bob
+C0042,Closed,2026-01-03 03:00:00,Alice
+C0043,Assign Seriousness,2026-01-03 03:00:00,David
+C0043,Request Information,2026-01-03 03:15:00,Alice
+C0043,Wait,2026-01-03 03:30:00,Emma
+C0043,Resolve Ticket,2026-01-03 03:45:00,Bob
+C0043,Closed,2026-01-03 04:00:00,Emma
+C0044,Assign Seriousness,2026-01-03 04:00:00,David
+C0044,Request Information,2026-01-03 04:15:00,Frank
+C0044,Wait,2026-01-03 04:30:00,Emma
+C0044,Resolve Ticket,2026-01-03 04:45:00,Emma
+C0044,Closed,2026-01-03 05:00:00,Emma
+C0045,Assign Seriousness,2026-01-03 05:00:00,Frank
+C0045,Analyze Issue,2026-01-03 05:15:00,Frank
+C0045,Create SW Anomaly,2026-01-03 05:30:00,Charlie
+C0045,Resolve Ticket,2026-01-03 05:45:00,Bob
+C0045,Closed,2026-01-03 06:00:00,Charlie
+C0046,Assign Seriousness,2026-01-03 06:00:00,David
+C0046,Analyze Issue,2026-01-03 06:15:00,Charlie
+C0046,Wait,2026-01-03 06:30:00,Alice
+C0046,Wait,2026-01-03 06:45:00,Alice
+C0046,Closed,2026-01-03 07:00:00,David
+C0047,Assign Seriousness,2026-01-03 07:00:00,Alice
+C0047,Request Information,2026-01-03 07:15:00,Emma
+C0047,Resolve Ticket,2026-01-03 07:30:00,Bob
+C0047,Resolve Ticket,2026-01-03 07:45:00,Emma
+C0047,Closed,2026-01-03 08:00:00,Charlie
+C0048,Assign Seriousness,2026-01-03 08:00:00,Bob
+C0048,Take in Charge Ticket,2026-01-03 08:15:00,Charlie
+C0048,Create SW Anomaly,2026-01-03 08:30:00,Charlie
+C0048,Resolve Ticket,2026-01-03 08:45:00,Bob
+C0048,Closed,2026-01-03 09:00:00,David
+C0049,Assign Seriousness,2026-01-03 09:00:00,Emma
+C0049,Request Information,2026-01-03 09:15:00,Frank
+C0049,Resolve Ticket,2026-01-03 09:30:00,Emma
+C0049,Wait,2026-01-03 09:45:00,Alice
+C0049,Closed,2026-01-03 10:00:00,Frank
+C0050,Assign Seriousness,2026-01-03 10:00:00,Bob
+C0050,Request Information,2026-01-03 10:15:00,Charlie
+C0050,Create SW Anomaly,2026-01-03 10:30:00,Alice
+C0050,Resolve Ticket,2026-01-03 10:45:00,Alice
+C0050,Closed,2026-01-03 11:00:00,Frank
+C0051,Assign Seriousness,2026-01-03 11:00:00,Charlie
+C0051,Request Information,2026-01-03 11:15:00,Emma
+C0051,Wait,2026-01-03 11:30:00,Bob
+C0051,Wait,2026-01-03 11:45:00,Frank
+C0051,Closed,2026-01-03 12:00:00,Charlie
+C0052,Assign Seriousness,2026-01-03 12:00:00,Emma
+C0052,Take in Charge Ticket,2026-01-03 12:15:00,David
+C0052,Resolve Ticket,2026-01-03 12:30:00,Charlie
+C0052,Wait,2026-01-03 12:45:00,Alice
+C0052,Closed,2026-01-03 13:00:00,Alice
+C0053,Assign Seriousness,2026-01-03 13:00:00,Alice
+C0053,Request Information,2026-01-03 13:15:00,Alice
+C0053,Create SW Anomaly,2026-01-03 13:30:00,Charlie
+C0053,Wait,2026-01-03 13:45:00,Bob
+C0053,Closed,2026-01-03 14:00:00,Frank
+C0054,Assign Seriousness,2026-01-03 14:00:00,Emma
+C0054,Analyze Issue,2026-01-03 14:15:00,Frank
+C0054,Wait,2026-01-03 14:30:00,David
+C0054,Wait,2026-01-03 14:45:00,Emma
+C0054,Closed,2026-01-03 15:00:00,Alice
+C0055,Assign Seriousness,2026-01-03 15:00:00,Emma
+C0055,Take in Charge Ticket,2026-01-03 15:15:00,Alice
+C0055,Wait,2026-01-03 15:30:00,Charlie
+C0055,Resolve Ticket,2026-01-03 15:45:00,Emma
+C0055,Closed,2026-01-03 16:00:00,Emma
+C0056,Assign Seriousness,2026-01-03 16:00:00,Alice
+C0056,Take in Charge Ticket,2026-01-03 16:15:00,Charlie
+C0056,Create SW Anomaly,2026-01-03 16:30:00,Charlie
+C0056,Resolve Ticket,2026-01-03 16:45:00,Alice
+C0056,Closed,2026-01-03 17:00:00,Charlie
+C0057,Assign Seriousness,2026-01-03 17:00:00,Frank
+C0057,Take in Charge Ticket,2026-01-03 17:15:00,Alice
+C0057,Resolve Ticket,2026-01-03 17:30:00,Charlie
+C0057,Resolve Ticket,2026-01-03 17:45:00,Emma
+C0057,Closed,2026-01-03 18:00:00,David
+C0058,Assign Seriousness,2026-01-03 18:00:00,Bob
+C0058,Request Information,2026-01-03 18:15:00,Bob
+C0058,Resolve Ticket,2026-01-03 18:30:00,Bob
+C0058,Resolve Ticket,2026-01-03 18:45:00,David
+C0058,Closed,2026-01-03 19:00:00,Alice
+C0059,Assign Seriousness,2026-01-03 19:00:00,David
+C0059,Take in Charge Ticket,2026-01-03 19:15:00,Frank
+C0059,Resolve Ticket,2026-01-03 19:30:00,Frank
+C0059,Wait,2026-01-03 19:45:00,Bob
+C0059,Closed,2026-01-03 20:00:00,Charlie
+C0060,Assign Seriousness,2026-01-03 20:00:00,David
+C0060,Take in Charge Ticket,2026-01-03 20:15:00,Alice
+C0060,Resolve Ticket,2026-01-03 20:30:00,David
+C0060,Resolve Ticket,2026-01-03 20:45:00,Bob
+C0060,Closed,2026-01-03 21:00:00,Bob
+C0061,Assign Seriousness,2026-01-03 21:00:00,Bob
+C0061,Analyze Issue,2026-01-03 21:15:00,Bob
+C0061,Create SW Anomaly,2026-01-03 21:30:00,Alice
+C0061,Wait,2026-01-03 21:45:00,Frank
+C0061,Closed,2026-01-03 22:00:00,Bob
+C0062,Assign Seriousness,2026-01-03 22:00:00,Alice
+C0062,Analyze Issue,2026-01-03 22:15:00,Charlie
+C0062,Create SW Anomaly,2026-01-03 22:30:00,Charlie
+C0062,Wait,2026-01-03 22:45:00,Frank
+C0062,Closed,2026-01-03 23:00:00,Emma
+C0063,Assign Seriousness,2026-01-03 23:00:00,Alice
+C0063,Analyze Issue,2026-01-03 23:15:00,Alice
+C0063,Resolve Ticket,2026-01-03 23:30:00,Charlie
+C0063,Wait,2026-01-03 23:45:00,Bob
+C0063,Closed,2026-01-04 00:00:00,Emma
+C0064,Assign Seriousness,2026-01-04 00:00:00,Emma
+C0064,Analyze Issue,2026-01-04 00:15:00,David
+C0064,Wait,2026-01-04 00:30:00,Charlie
+C0064,Resolve Ticket,2026-01-04 00:45:00,Frank
+C0064,Closed,2026-01-04 01:00:00,Charlie
+C0065,Assign Seriousness,2026-01-04 01:00:00,David
+C0065,Analyze Issue,2026-01-04 01:15:00,Emma
+C0065,Resolve Ticket,2026-01-04 01:30:00,Bob
+C0065,Resolve Ticket,2026-01-04 01:45:00,Charlie
+C0065,Closed,2026-01-04 02:00:00,Alice
+C0066,Assign Seriousness,2026-01-04 02:00:00,Emma
+C0066,Request Information,2026-01-04 02:15:00,Emma
+C0066,Create SW Anomaly,2026-01-04 02:30:00,Frank
+C0066,Resolve Ticket,2026-01-04 02:45:00,Frank
+C0066,Closed,2026-01-04 03:00:00,Frank
+C0067,Assign Seriousness,2026-01-04 03:00:00,Charlie
+C0067,Request Information,2026-01-04 03:15:00,David
+C0067,Resolve Ticket,2026-01-04 03:30:00,Alice
+C0067,Resolve Ticket,2026-01-04 03:45:00,Frank
+C0067,Closed,2026-01-04 04:00:00,Charlie
+C0068,Assign Seriousness,2026-01-04 04:00:00,Frank
+C0068,Request Information,2026-01-04 04:15:00,Charlie
+C0068,Create SW Anomaly,2026-01-04 04:30:00,Emma
+C0068,Resolve Ticket,2026-01-04 04:45:00,Charlie
+C0068,Closed,2026-01-04 05:00:00,Frank
+C0069,Assign Seriousness,2026-01-04 05:00:00,Frank
+C0069,Analyze Issue,2026-01-04 05:15:00,Charlie
+C0069,Create SW Anomaly,2026-01-04 05:30:00,Emma
+C0069,Wait,2026-01-04 05:45:00,Bob
+C0069,Closed,2026-01-04 06:00:00,Bob
+C0070,Assign Seriousness,2026-01-04 06:00:00,Frank
+C0070,Analyze Issue,2026-01-04 06:15:00,Frank
+C0070,Resolve Ticket,2026-01-04 06:30:00,Bob
+C0070,Wait,2026-01-04 06:45:00,Emma
+C0070,Closed,2026-01-04 07:00:00,Emma
+C0071,Assign Seriousness,2026-01-04 07:00:00,Charlie
+C0071,Analyze Issue,2026-01-04 07:15:00,Charlie
+C0071,Create SW Anomaly,2026-01-04 07:30:00,Bob
+C0071,Resolve Ticket,2026-01-04 07:45:00,David
+C0071,Closed,2026-01-04 08:00:00,Emma
+C0072,Assign Seriousness,2026-01-04 08:00:00,David
+C0072,Request Information,2026-01-04 08:15:00,David
+C0072,Resolve Ticket,2026-01-04 08:30:00,David
+C0072,Wait,2026-01-04 08:45:00,Frank
+C0072,Closed,2026-01-04 09:00:00,Bob
+C0073,Assign Seriousness,2026-01-04 09:00:00,Frank
+C0073,Request Information,2026-01-04 09:15:00,Alice
+C0073,Create SW Anomaly,2026-01-04 09:30:00,Charlie
+C0073,Resolve Ticket,2026-01-04 09:45:00,Emma
+C0073,Closed,2026-01-04 10:00:00,Frank
+C0074,Assign Seriousness,2026-01-04 10:00:00,Alice
+C0074,Request Information,2026-01-04 10:15:00,Bob
+C0074,Resolve Ticket,2026-01-04 10:30:00,Frank
+C0074,Wait,2026-01-04 10:45:00,Charlie
+C0074,Closed,2026-01-04 11:00:00,Bob
+C0075,Assign Seriousness,2026-01-04 11:00:00,Alice
+C0075,Take in Charge Ticket,2026-01-04 11:15:00,Bob
+C0075,Wait,2026-01-04 11:30:00,David
+C0075,Resolve Ticket,2026-01-04 11:45:00,Emma
+C0075,Closed,2026-01-04 12:00:00,Alice
+C0076,Assign Seriousness,2026-01-04 12:00:00,Frank
+C0076,Analyze Issue,2026-01-04 12:15:00,Frank
+C0076,Create SW Anomaly,2026-01-04 12:30:00,David
+C0076,Resolve Ticket,2026-01-04 12:45:00,David
+C0076,Closed,2026-01-04 13:00:00,David
+C0077,Assign Seriousness,2026-01-04 13:00:00,Alice
+C0077,Take in Charge Ticket,2026-01-04 13:15:00,David
+C0077,Wait,2026-01-04 13:30:00,Bob
+C0077,Resolve Ticket,2026-01-04 13:45:00,Bob
+C0077,Closed,2026-01-04 14:00:00,Frank
+C0078,Assign Seriousness,2026-01-04 14:00:00,Emma
+C0078,Request Information,2026-01-04 14:15:00,Bob
+C0078,Create SW Anomaly,2026-01-04 14:30:00,Alice
+C0078,Resolve Ticket,2026-01-04 14:45:00,David
+C0078,Closed,2026-01-04 15:00:00,Bob
+C0079,Assign Seriousness,2026-01-04 15:00:00,David
+C0079,Analyze Issue,2026-01-04 15:15:00,Emma
+C0079,Resolve Ticket,2026-01-04 15:30:00,Frank
+C0079,Wait,2026-01-04 15:45:00,Emma
+C0079,Closed,2026-01-04 16:00:00,David
+C0080,Assign Seriousness,2026-01-04 16:00:00,Frank
+C0080,Request Information,2026-01-04 16:15:00,David
+C0080,Create SW Anomaly,2026-01-04 16:30:00,David
+C0080,Resolve Ticket,2026-01-04 16:45:00,Charlie
+C0080,Closed,2026-01-04 17:00:00,Bob
+C0081,Assign Seriousness,2026-01-04 17:00:00,Frank
+C0081,Request Information,2026-01-04 17:15:00,Bob
+C0081,Create SW Anomaly,2026-01-04 17:30:00,Charlie
+C0081,Wait,2026-01-04 17:45:00,David
+C0081,Closed,2026-01-04 18:00:00,Alice
+C0082,Assign Seriousness,2026-01-04 18:00:00,Charlie
+C0082,Request Information,2026-01-04 18:15:00,Charlie
+C0082,Create SW Anomaly,2026-01-04 18:30:00,Charlie
+C0082,Resolve Ticket,2026-01-04 18:45:00,Emma
+C0082,Closed,2026-01-04 19:00:00,Alice
+C0083,Assign Seriousness,2026-01-04 19:00:00,David
+C0083,Take in Charge Ticket,2026-01-04 19:15:00,Frank
+C0083,Wait,2026-01-04 19:30:00,Bob
+C0083,Resolve Ticket,2026-01-04 19:45:00,Frank
+C0083,Closed,2026-01-04 20:00:00,Bob
+C0084,Assign Seriousness,2026-01-04 20:00:00,Charlie
+C0084,Take in Charge Ticket,2026-01-04 20:15:00,Emma
+C0084,Create SW Anomaly,2026-01-04 20:30:00,David
+C0084,Wait,2026-01-04 20:45:00,David
+C0084,Closed,2026-01-04 21:00:00,Alice
+C0085,Assign Seriousness,2026-01-04 21:00:00,Emma
+C0085,Take in Charge Ticket,2026-01-04 21:15:00,Frank
+C0085,Create SW Anomaly,2026-01-04 21:30:00,Alice
+C0085,Wait,2026-01-04 21:45:00,Emma
+C0085,Closed,2026-01-04 22:00:00,David
+C0086,Assign Seriousness,2026-01-04 22:00:00,Charlie
+C0086,Analyze Issue,2026-01-04 22:15:00,David
+C0086,Wait,2026-01-04 22:30:00,David
+C0086,Wait,2026-01-04 22:45:00,Emma
+C0086,Closed,2026-01-04 23:00:00,Frank
+C0087,Assign Seriousness,2026-01-04 23:00:00,David
+C0087,Request Information,2026-01-04 23:15:00,Bob
+C0087,Resolve Ticket,2026-01-04 23:30:00,Charlie
+C0087,Resolve Ticket,2026-01-04 23:45:00,David
+C0087,Closed,2026-01-05 00:00:00,David
+C0088,Assign Seriousness,2026-01-05 00:00:00,Frank
+C0088,Take in Charge Ticket,2026-01-05 00:15:00,Frank
+C0088,Create SW Anomaly,2026-01-05 00:30:00,David
+C0088,Wait,2026-01-05 00:45:00,Frank
+C0088,Closed,2026-01-05 01:00:00,Bob
+C0089,Assign Seriousness,2026-01-05 01:00:00,David
+C0089,Analyze Issue,2026-01-05 01:15:00,Emma
+C0089,Wait,2026-01-05 01:30:00,Emma
+C0089,Resolve Ticket,2026-01-05 01:45:00,Frank
+C0089,Closed,2026-01-05 02:00:00,Alice
+C0090,Assign Seriousness,2026-01-05 02:00:00,Bob
+C0090,Take in Charge Ticket,2026-01-05 02:15:00,David
+C0090,Resolve Ticket,2026-01-05 02:30:00,Bob
+C0090,Wait,2026-01-05 02:45:00,Alice
+C0090,Closed,2026-01-05 03:00:00,Charlie
+C0091,Assign Seriousness,2026-01-05 03:00:00,David
+C0091,Analyze Issue,2026-01-05 03:15:00,Charlie
+C0091,Create SW Anomaly,2026-01-05 03:30:00,Charlie
+C0091,Resolve Ticket,2026-01-05 03:45:00,David
+C0091,Closed,2026-01-05 04:00:00,Charlie
+C0092,Assign Seriousness,2026-01-05 04:00:00,David
+C0092,Analyze Issue,2026-01-05 04:15:00,Alice
+C0092,Create SW Anomaly,2026-01-05 04:30:00,Frank
+C0092,Resolve Ticket,2026-01-05 04:45:00,Emma
+C0092,Closed,2026-01-05 05:00:00,Alice
+C0093,Assign Seriousness,2026-01-05 05:00:00,Frank
+C0093,Analyze Issue,2026-01-05 05:15:00,Alice
+C0093,Wait,2026-01-05 05:30:00,Alice
+C0093,Resolve Ticket,2026-01-05 05:45:00,Bob
+C0093,Closed,2026-01-05 06:00:00,Bob
+C0094,Assign Seriousness,2026-01-05 06:00:00,Bob
+C0094,Take in Charge Ticket,2026-01-05 06:15:00,Bob
+C0094,Resolve Ticket,2026-01-05 06:30:00,David
+C0094,Resolve Ticket,2026-01-05 06:45:00,Frank
+C0094,Closed,2026-01-05 07:00:00,Alice
+C0095,Assign Seriousness,2026-01-05 07:00:00,Frank
+C0095,Request Information,2026-01-05 07:15:00,Charlie
+C0095,Wait,2026-01-05 07:30:00,Charlie
+C0095,Wait,2026-01-05 07:45:00,Bob
+C0095,Closed,2026-01-05 08:00:00,Emma
+C0096,Assign Seriousness,2026-01-05 08:00:00,Bob
+C0096,Request Information,2026-01-05 08:15:00,Charlie
+C0096,Resolve Ticket,2026-01-05 08:30:00,Alice
+C0096,Resolve Ticket,2026-01-05 08:45:00,Emma
+C0096,Closed,2026-01-05 09:00:00,Alice
+C0097,Assign Seriousness,2026-01-05 09:00:00,David
+C0097,Analyze Issue,2026-01-05 09:15:00,Frank
+C0097,Resolve Ticket,2026-01-05 09:30:00,Bob
+C0097,Wait,2026-01-05 09:45:00,Alice
+C0097,Closed,2026-01-05 10:00:00,Emma
+C0098,Assign Seriousness,2026-01-05 10:00:00,Alice
+C0098,Request Information,2026-01-05 10:15:00,Frank
+C0098,Resolve Ticket,2026-01-05 10:30:00,Charlie
+C0098,Resolve Ticket,2026-01-05 10:45:00,Frank
+C0098,Closed,2026-01-05 11:00:00,Emma
+C0099,Assign Seriousness,2026-01-05 11:00:00,Charlie
+C0099,Take in Charge Ticket,2026-01-05 11:15:00,Emma
+C0099,Resolve Ticket,2026-01-05 11:30:00,David
+C0099,Resolve Ticket,2026-01-05 11:45:00,Frank
+C0099,Closed,2026-01-05 12:00:00,Charlie
+C0100,Assign Seriousness,2026-01-05 12:00:00,Alice
+C0100,Take in Charge Ticket,2026-01-05 12:15:00,David
+C0100,Resolve Ticket,2026-01-05 12:30:00,David
+C0100,Wait,2026-01-05 12:45:00,Alice
+C0100,Closed,2026-01-05 13:00:00,David

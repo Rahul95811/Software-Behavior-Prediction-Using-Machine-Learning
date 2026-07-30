@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}About · Software Behavior Prediction{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Project Overview</p>
+    <h1>About the Project</h1>
+    <p>How LSTM-based sequence learning predicts software help-desk workflow behavior.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container about-layout">
+    <div class="glass-card about-card">
+      <p>
+        <strong>Software Behavior Prediction</strong> predicts the next workflow
+        activity from historical software event logs using an LSTM deep learning model.
+        By learning temporal patterns in help-desk ticket lifecycles, the system
+        anticipates the most likely next step in a case’s process path.
+      </p>
+      <ul class="about-list">
+        <li><span>Dataset</span> Help Desk Event Log (Italian Company)</li>
+        <li><span>Deep Learning Model</span> Long Short-Term Memory (LSTM) network</li>
+        <li><span>Task</span> Sequence-based next activity prediction</li>
+        <li><span>Activities</span> {{ activities|length }} distinct workflow labels from the trained encoder</li>
+        <li><span>Program</span> Batch 5 Internship project</li>
+      </ul>
+    </div>
+
+    <div class="content-grid">
+      <article class="glass-card">
+        <h3>Problem Statement</h3>
+        <p>
+          Help-desk tickets follow repeating process paths. Predicting the next activity
+          helps teams anticipate workload, reduce delays, and understand software support behavior.
+        </p>
+      </article>
+      <article class="glass-card">
+        <h3>Solution Approach</h3>
+        <p>
+          Event sequences are encoded, padded to a fixed length, and passed through a trained
+          LSTM classifier that outputs the most probable next activity with a confidence score.
+        </p>
+      </article>
+      <article class="glass-card">
+        <h3>Application Stack</h3>
+        <p>
+          Python, Flask, TensorFlow/Keras, HTML5, CSS3, and JavaScript — packaged as a
+          production-ready web dashboard for demonstration and evaluation.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2>Dataset Information</h2>
+      <p>Summary of the Help Desk Event Log used to train and evaluate the model.</p>
+    </div>
+    <div class="stats-grid">
+      <article class="glass-card metric-card">
+        <span class="metric-value">{{ "{:,}".format(stats.n_events) }}</span>
+        <span class="metric-label">Total Events</span>
+      </article>
+      <article class="glass-card metric-card">
+        <span class="metric-value">{{ "{:,}".format(stats.n_cases) }}</span>
+        <span class="metric-label">Cases / Tickets</span>
+      </article>
+      <article class="glass-card metric-card">
+        <span class="metric-value">{{ stats.n_activities }}</span>
+        <span class="metric-label">Unique Activities</span>
+      </article>
+      <article class="glass-card metric-card">
+        <span class="metric-value">{{ "{:,}".format(stats.n_sequences) }}</span>
+        <span class="metric-label">Training Sequences</span>
+      </article>
+    </div>
+
+    <div class="glass-card chart-card">
+      <h3>Activity Distribution</h3>
+      <p class="card-hint">Frequency of each workflow activity in the event log.</p>
+      <img class="chart-img" src="{{ url_for('static', filename='images/activity_distribution.png') }}" alt="Activity frequency distribution chart" />
+    </div>
+
+    <div class="glass-card dataset-details">
+      <h3>Dataset Fields</h3>
+      <div class="tag-cloud">
+        <span class="tag">Case ID</span>
+        <span class="tag">Activity</span>
+        <span class="tag">Resource</span>
+        <span class="tag">Complete Timestamp</span>
+        <span class="tag">Variant</span>
+        <span class="tag">seriousness</span>
+        <span class="tag">customer</span>
+        <span class="tag">product</span>
+        <span class="tag">service_level</span>
+        <span class="tag">service_type</span>
+        <span class="tag">support_section</span>
+        <span class="tag">workgroup</span>
+      </div>
+      <p class="dataset-note">
+        Source: Help Desk Event Log Dataset belonging to an Italian company.
+        The prediction pipeline focuses on the <strong>Activity</strong> sequence within each Case ID.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
